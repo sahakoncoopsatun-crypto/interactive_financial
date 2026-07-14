@@ -93,7 +93,7 @@
             
             <!-- Quick Actions -->
             <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto justify-end">
-                <button onclick="openBudgetModal()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-xs md:text-sm px-4 py-2 rounded-xl flex items-center gap-2 transition duration-200 shadow-md">
+                <button onclick="openBudgetModal()" class="bg-indigo-600 hover:bg-indigo-50 text-white font-medium text-xs md:text-sm px-4 py-2 rounded-xl flex items-center gap-2 transition duration-200 shadow-md">
                     <i class="fa-solid fa-sliders"></i>
                     <span>จัดการงบประมาณประจำปี</span>
                 </button>
@@ -135,11 +135,11 @@
                 <div class="w-full">
                     <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">รวมรายได้สะสม (YTD)</p>
                     <h3 id="stat-revenue-total" class="text-2xl font-bold text-slate-900 mt-2">฿0.00</h3>
-                    <div class="flex items-center justify-between mt-2.5">
+                    <div class="flex flex-col gap-1.5 mt-2.5">
                         <span id="stat-revenue-yoy" class="text-[11px] text-emerald-600 font-medium flex items-center gap-1">
                             <i class="fa-solid fa-trend-up"></i> <span>--% YoY</span>
                         </span>
-                        <span id="stat-revenue-achievement" class="text-[11px] text-indigo-600 font-bold bg-indigo-50 px-2 py-0.5 rounded-md">สำเร็จ --%</span>
+                        <span id="stat-revenue-achievement" class="text-[11px] text-indigo-600 font-bold bg-indigo-50 px-2 py-0.5 rounded-md w-fit">สำเร็จ --%</span>
                     </div>
                 </div>
                 <div class="bg-indigo-50 text-indigo-600 p-3 rounded-xl ml-3">
@@ -152,11 +152,11 @@
                 <div class="w-full">
                     <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">รวมค่าใช้จ่ายสะสม (YTD)</p>
                     <h3 id="stat-expense-total" class="text-2xl font-bold text-slate-900 mt-2">฿0.00</h3>
-                    <div class="flex items-center justify-between mt-2.5">
+                    <div class="flex flex-col gap-1.5 mt-2.5">
                         <span id="stat-expense-yoy" class="text-[11px] text-rose-600 font-medium flex items-center gap-1">
                             <i class="fa-solid fa-trend-down"></i> <span>--% YoY</span>
                         </span>
-                        <span id="stat-expense-achievement" class="text-[11px] text-rose-600 font-bold bg-rose-50 px-2 py-0.5 rounded-md">ใช้งาน --%</span>
+                        <span id="stat-expense-achievement" class="text-[11px] text-rose-600 font-bold bg-rose-50 px-2 py-0.5 rounded-md w-fit">ใช้งาน --%</span>
                     </div>
                 </div>
                 <div class="bg-rose-50 text-rose-600 p-3 rounded-xl ml-3">
@@ -169,11 +169,11 @@
                 <div class="w-full">
                     <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">กำไรสุทธิสะสม (YTD)</p>
                     <h3 id="stat-profit-total" class="text-2xl font-bold text-emerald-600 mt-2">฿0.00</h3>
-                    <div class="flex items-center justify-between mt-2.5">
+                    <div class="flex flex-col gap-1.5 mt-2.5">
                         <span id="stat-profit-yoy" class="text-[11px] text-emerald-600 font-medium flex items-center gap-1">
                             <i class="fa-solid fa-trend-up"></i> <span>--% YoY</span>
                         </span>
-                        <span id="stat-profit-achievement" class="text-[11px] text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded-md">สำเร็จ --%</span>
+                        <span id="stat-profit-achievement" class="text-[11px] text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded-md w-fit">สำเร็จ --%</span>
                     </div>
                 </div>
                 <div class="bg-emerald-50 text-emerald-600 p-3 rounded-xl ml-3">
@@ -245,7 +245,7 @@
                             <label class="flex items-center gap-2 cursor-pointer hover:bg-slate-100 p-1 rounded transition">
                                 <input type="checkbox" id="chk-cat-2" checked class="w-3.5 h-3.5 text-emerald-600 border-slate-200 rounded focus:ring-indigo-500" onchange="updateDashboard()">
                                 <span id="cat-dot-2" class="w-2.5 h-2.5 rounded-full flex-shrink-0 transition-colors duration-300" style="background-color: #cbd5e1;"></span>
-                                <span class="font-medium text-slate-700">2. ดอกเบี้ยรับ & เงินลงทุน</span>
+                                <span class="font-medium text-slate-700">2. ดอกเบี้ยลงทุน</span>
                             </label>
                             <label class="flex items-center gap-2 cursor-pointer hover:bg-slate-100 p-1 rounded transition">
                                 <input type="checkbox" id="chk-cat-3" checked class="w-3.5 h-3.5 text-pink-600 border-slate-200 rounded focus:ring-indigo-500" onchange="updateDashboard()">
@@ -346,12 +346,12 @@
             <div class="lg:col-span-3 flex flex-col gap-6">
                 
                 <!-- Dashboard Mode Section -->
-                <div id="section-dashboard-mode" class="bg-white p-5 rounded-3xl border border-slate-100 shadow-premium flex flex-col min-h-[460px] transition-all duration-300">
+                <div id="section-dashboard-mode" class="bg-white p-6 rounded-3xl border border-slate-100 shadow-premium flex flex-col min-h-[500px] transition-all duration-300">
                     <div class="flex items-center justify-between mb-4 flex-wrap gap-3">
                         <div>
                             <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
                                 <i class="fa-solid fa-chart-column text-indigo-600"></i>
-                                <span>รายงานสถิติเปรียบเทียบแนวโน้มและสัดส่วนงบประมาณ</span>
+                                <span>รายงานวิเคราะห์งบประมาณประจำการเงินเชิงวิเคราะห์</span>
                             </h3>
                             <p class="text-xs text-slate-400 mt-0.5">วิเคราะห์โครงสร้างงบประมาณ ดอกเบี้ย และรายได้ลงทุนสะสมรายเดือนเทียบกับเป้าหมายที่ตั้งไว้</p>
                         </div>
@@ -361,8 +361,123 @@
                             </span>
                         </div>
                     </div>
-                    <div class="flex-grow relative min-h-[350px]">
+
+                    <!-- Inner Navigation Tabs within Dashboard View -->
+                    <div class="flex border-b border-slate-100 mb-5 text-xs font-bold">
+                        <button id="tab-graph" onclick="switchDashboardTab('graph')" class="py-2.5 px-4 text-indigo-600 border-b-2 border-indigo-600 -mb-px flex items-center gap-2 transition duration-200">
+                            <i class="fa-solid fa-chart-line"></i> แผนภูมิตามช่วงเวลา (Trend Chart)
+                        </button>
+                        <button id="tab-comparison" onclick="switchDashboardTab('comparison')" class="py-2.5 px-4 text-slate-500 hover:text-slate-800 flex items-center gap-2 transition duration-200">
+                            <i class="fa-solid fa-scale-balanced"></i> วิเคราะห์งบประมาณเปรียบเทียบผลงานจริง (Budget vs Actual Analytics)
+                        </button>
+                    </div>
+
+                    <!-- Chart Content Tab -->
+                    <div id="dashboard-tab-content-graph" class="flex-grow relative min-h-[350px]">
                         <canvas id="financial-chart" class="w-full h-full"></canvas>
+                    </div>
+
+                    <!-- Budget vs Actual Visual Widgets Tab -->
+                    <div id="dashboard-tab-content-comparison" class="hidden flex-col gap-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            
+                            <!-- Card 1: Revenue vs Budget Progress -->
+                            <div class="p-5 rounded-2xl border border-indigo-100 bg-gradient-to-b from-indigo-50/20 to-white flex flex-col justify-between">
+                                <div>
+                                    <span class="text-[10px] font-bold text-indigo-600 uppercase tracking-widest block mb-1">งบรายรับรวม (Total Revenue)</span>
+                                    <h4 class="text-xs font-bold text-slate-400">เปรียบเทียบเป้าหมายแผนงานรายรับ</h4>
+                                    
+                                    <div class="mt-4 space-y-2">
+                                        <div class="flex justify-between text-xs">
+                                            <span class="text-slate-500">งบประมาณขอตั้ง:</span>
+                                            <span id="comp-rev-budget" class="font-bold text-slate-800">฿0.00</span>
+                                        </div>
+                                        <div class="flex justify-between text-xs">
+                                            <span class="text-slate-500">ผลงานจริงสะสม (YTD):</span>
+                                            <span id="comp-rev-actual" class="font-extrabold text-indigo-950">฿0.00</span>
+                                        </div>
+                                        <div class="flex justify-between text-xs pt-1.5 border-t border-dashed border-slate-200">
+                                            <span class="text-slate-500">ส่วนต่างเป้าหมาย:</span>
+                                            <span id="comp-rev-diff" class="font-bold text-emerald-600">฿0.00</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-4">
+                                    <div class="flex justify-between text-[11px] font-bold text-slate-600 mb-1.5">
+                                        <span>อัตราความสำเร็จ</span>
+                                        <span id="comp-rev-percent" class="text-indigo-600">0.0%</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                        <div id="comp-rev-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 2: Expenses vs Budget Progress -->
+                            <div class="p-5 rounded-2xl border border-rose-100 bg-gradient-to-b from-rose-50/20 to-white flex flex-col justify-between">
+                                <div>
+                                    <span class="text-[10px] font-bold text-rose-600 uppercase tracking-widest block mb-1">งบรายจ่ายรวม (Total Expenses)</span>
+                                    <h4 class="text-xs font-bold text-slate-400">การควบคุมต้นทุนและงบขอตั้ง</h4>
+                                    
+                                    <div class="mt-4 space-y-2">
+                                        <div class="flex justify-between text-xs">
+                                            <span class="text-slate-500">งบประมาณขอตั้ง:</span>
+                                            <span id="comp-exp-budget" class="font-bold text-slate-800">฿0.00</span>
+                                        </div>
+                                        <div class="flex justify-between text-xs">
+                                            <span class="text-slate-500">จ่ายจริงสะสม (YTD):</span>
+                                            <span id="comp-exp-actual" class="font-extrabold text-rose-950">฿0.00</span>
+                                        </div>
+                                        <div class="flex justify-between text-xs pt-1.5 border-t border-dashed border-slate-200">
+                                            <span class="text-slate-500">ส่วนต่างคงเหลือ:</span>
+                                            <span id="comp-exp-diff" class="font-bold text-emerald-600">฿0.00</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-4">
+                                    <div class="flex justify-between text-[11px] font-bold text-slate-600 mb-1.5">
+                                        <span id="comp-exp-status-label">อัตราการใช้งานงบ</span>
+                                        <span id="comp-exp-percent" class="text-rose-600">0.0%</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                        <div id="comp-exp-bar" class="h-full bg-rose-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Card 3: Profit vs Target Progress -->
+                            <div class="p-5 rounded-2xl border border-emerald-100 bg-gradient-to-b from-emerald-50/20 to-white flex flex-col justify-between">
+                                <div>
+                                    <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-widest block mb-1">เป้าหมายกำไรสุทธิ (Net Profit)</span>
+                                    <h4 class="text-xs font-bold text-slate-400">การบรรลุเป้ากำไรส่วนเกินสะสม</h4>
+                                    
+                                    <div class="mt-4 space-y-2">
+                                        <div class="flex justify-between text-xs">
+                                            <span class="text-slate-500">เป้าหมายขอตั้ง:</span>
+                                            <span id="comp-profit-budget" class="font-bold text-slate-800">฿0.00</span>
+                                        </div>
+                                        <div class="flex justify-between text-xs">
+                                            <span class="text-slate-500">กำไรจริงสะสม (YTD):</span>
+                                            <span id="comp-profit-actual" class="font-extrabold text-emerald-950">฿0.00</span>
+                                        </div>
+                                        <div class="flex justify-between text-xs pt-1.5 border-t border-dashed border-slate-200">
+                                            <span class="text-slate-500">ส่วนต่างจากเป้า:</span>
+                                            <span id="comp-profit-diff" class="font-bold text-emerald-600">฿0.00</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="mt-4">
+                                    <div class="flex justify-between text-[11px] font-bold text-slate-600 mb-1.5">
+                                        <span>เปรียบเทียบอัตราผลงาน</span>
+                                        <span id="comp-profit-percent" class="text-emerald-600">0.0%</span>
+                                    </div>
+                                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                        <div id="comp-profit-bar" class="h-full bg-emerald-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
                     </div>
                 </div>
 
@@ -659,48 +774,49 @@
         let activeYears = [2567, 2568, 2569]; 
         let selectedYears = [2567, 2568, 2569]; 
         let viewMode = 'dashboard'; 
+        let activeDashboardTab = 'graph'; 
         let showMonthlyDetails = true; 
 
         // HIGH CONTRAST UNIQUE COLORS (33 Unique Colors, No overlap, very distinct)
         const colorMatrix = {
             2567: {
-                1: '#e6194b',  // ดอกเบี้ยรับเงินกู้ - แดงสว่าง (Red)
-                2: '#3cb44b',  // ดอกเบี้ยรับและผลตอบแทนจากเงินลงทุน - เขียวสด (Green)
-                3: '#ffe119',  // รายได้อื่น - เหลืองสว่าง (Yellow)
-                4: '#4363d8',  // รวมรายได้ - น้ำเงินสด (Blue)
-                5: '#f58231',  // ดอกเบี้ยจ่าย - ส้มสด (Orange)
-                6: '#911eb4',  // เจ้าหน้าที่ - ม่วงรอยัล (Purple)
-                7: '#42d4f4',  // อาคารสถานที่ - ฟ้าไซอันสว่าง (Cyan)
-                8: '#f032e6',  // สมาชิก - ชมพูเข้มมาเจนต้า (Magenta)
-                9: '#bfef45',  // การดำเนินงาน - เขียวมะนาวไลม์ (Lime)
-                10: '#469990', // รวมค่าใช้จ่ายทั้งสิ้น - เขียวหัวเป็ดหม่น (Teal)
-                11: '#9a6324'  // กำไร (ขาดทุน) สุทธิ - น้ำตาลทอง (Brown)
+                1: '#1f77b4',  // Blue-gray
+                2: '#2ca02c',  // Forest Green
+                3: '#d62728',  // Crimson Red
+                4: '#9467bd',  // Deep Violet
+                5: '#8c564b',  // Cocoa Brown
+                6: '#e377c2',  // Orchid Pink
+                7: '#7f7f7f',  // Slate Gray
+                8: '#bcbd22',  // Moss Olive
+                9: '#17becf',  // Light Teal
+                10: '#aec7e8', // Pastel Sky
+                11: '#ffbb78'  // Peach Cream
             },
             2568: {
-                1: '#fabed4',  // ดอกเบี้ยรับเงินกู้ - ชมพูพาสเทล (Pink)
-                2: '#dcbeff',  // ดอกเบี้ยรับและผลตอบแทนจากเงินลงทุน - ลาเวนเดอร์ (Lavender)
-                3: '#ffd8b1',  // รายได้อื่น - ส้มพีช/แอปริคอต (Apricot)
-                4: '#000075',  // รวมรายได้ - น้ำเงินกรมท่าเข้ม (Navy)
-                5: '#a9a9a9',  // ดอกเบี้ยจ่าย - เทากลาง (Grey)
-                6: '#800000',  // เจ้าหน้าที่ - แดงมารูนเข้ม (Maroon)
-                7: '#aaffc3',  // อาคารสถานที่ - เขียวมิ้นต์อ่อน (Mint)
-                8: '#808000',  // สมาชิก - เขียวมะกอก/โอลีฟ (Olive)
-                9: '#ff7f50',  // การดำเนินงาน - ส้มปะการัง/คอรัล (Coral)
-                10: '#4b0082', // รวมค่าใช้จ่ายทั้งสิ้น - ม่วงครามเข้ม (Indigo)
-                11: '#40e0d0'  // กำไร (ขาดทุน) สุทธิ - ฟ้าเทอร์ควอยส์ (Turquoise)
+                1: '#ff7f0e',  // Safety Orange
+                2: '#33a02c',  // Emerald Green
+                3: '#e31a1c',  // Blood Red
+                4: '#7209b7',  // Indigo Royal
+                5: '#ff007f',  // Hot Neon Pink
+                6: '#ffd700',  // Golden Sun
+                7: '#00ced1',  // Turquoise Blue
+                8: '#8b008b',  // Dark Magenta
+                9: '#4e5d6c',  // Metallic Slate
+                10: '#90ee90', // Light Mint
+                11: '#ff6347'  // Tomato Orange
             },
             2569: {
-                1: '#ff69b4',  // ดอกเบี้ยรับเงินกู้ - ชมพูสด (Hot Pink)
-                2: '#87ceeb',  // ดอกเบี้ยรับและผลตอบแทนจากเงินลงทุน - ฟ้าอ่อน (Sky Blue)
-                3: '#228b22',  // รายได้อื่น - เขียวป่าไม้ (Forest Green)
-                4: '#ffd700',  // รวมรายได้ - เหลืองทองคำ (Gold)
-                5: '#ee82ee',  // ดอกเบี้ยจ่าย - ม่วงอ่อน (Violet)
-                6: '#d2691e',  // เจ้าหน้าที่ - น้ำตาลช็อกโกแลต (Chocolate)
-                7: '#708090',  // อาคารสถานที่ - เทาอมน้ำเงิน (Slate Gray)
-                8: '#ff4500',  // สมาชิก - แดงส้ม (Orange Red)
-                9: '#00ff7f',  // การดำเนินงาน - เขียวสปริงกรีน (Spring Green)
-                10: '#ff8c00', // รวมค่าใช้จ่ายทั้งสิ้น - ส้มเข้ม (Dark Orange)
-                11: '#32cd32'  // กำไร (ขาดทุน) สุทธิ - เขียวมะนาวสด (Lime Green)
+                1: '#00f5d4',  // Cyan Green Neon
+                2: '#7b2cbf',  // Deep Cyber Violet
+                3: '#ff0054',  // Vivid Ruby Red
+                4: '#3f37c9',  // Ultramarine Blue
+                5: '#ffb703',  // Amber Gold
+                6: '#fb5607',  // Bright Coral Orange
+                7: '#3a86c8',  // Azure Blue
+                8: '#008080',  // Teal Blue
+                9: '#556b2f',  // Olive Drab
+                10: '#db7093', // Pale Violet Red
+                11: '#00e676'  // Lime Green Neon
             }
         };
 
@@ -721,11 +837,11 @@
         let myChart = null;
 
         // Initialize App
-        window.addEventListener('DOMContentLoaded', () => {
+        window.onload = function () {
             initMonthCheckboxes();
             rebuildYearsAndAggregate();
             fetchLiveData(); 
-        });
+        }
 
         // Initialize 12 Month checkbox grid
         function initMonthCheckboxes() {
@@ -875,6 +991,28 @@
             updateDashboard();
         }
 
+        // Switch internal tabs in dashboard mode
+        function switchDashboardTab(tab) {
+            activeDashboardTab = tab;
+            const tabGraphBtn = document.getElementById('tab-graph');
+            const tabCompBtn = document.getElementById('tab-comparison');
+            const contentGraph = document.getElementById('dashboard-tab-content-graph');
+            const contentComp = document.getElementById('dashboard-tab-content-comparison');
+
+            if (tab === 'graph') {
+                tabGraphBtn.className = "py-2.5 px-4 text-indigo-600 border-b-2 border-indigo-600 -mb-px flex items-center gap-2 transition duration-200";
+                tabCompBtn.className = "py-2.5 px-4 text-slate-500 hover:text-slate-800 flex items-center gap-2 transition duration-200";
+                contentGraph.classList.remove('hidden');
+                contentComp.classList.add('hidden');
+            } else {
+                tabCompBtn.className = "py-2.5 px-4 text-indigo-600 border-b-2 border-indigo-600 -mb-px flex items-center gap-2 transition duration-200";
+                tabGraphBtn.className = "py-2.5 px-4 text-slate-500 hover:text-slate-800 flex items-center gap-2 transition duration-200";
+                contentComp.classList.remove('hidden');
+                contentGraph.classList.add('hidden');
+            }
+            updateDashboard();
+        }
+
         // Toggle Month Columns inside detailed table
         function toggleMonthColumns() {
             showMonthlyDetails = !showMonthlyDetails;
@@ -948,7 +1086,7 @@
         function mapRowNameToId(name) {
             const clean = name.replace(/\s+/g, '');
             if (clean.includes("ดอกเบี้ยรับเงินกู้") || clean === "ดอกเบี้ยเงินกู้") return 1;
-            if (clean.includes("ดอกเบี้ยรับและผลตอบแทน") || clean.includes("ผลตอบแทนจากเงินลงทุน")) return 2;
+            if (clean.includes("ดอกเบี้ยรับและผลตอบแทน") || clean.includes("ผลตอบแทนจากเงินลงทุน") || clean.includes("ดอกเบี้ยลงทุน")) return 2;
             if (clean.includes("รายได้อื่น")) return 3;
             if (clean.includes("รวมรายได้")) return 4;
             if (clean.includes("ดอกเบี้ยจ่าย")) return 5;
@@ -1147,6 +1285,9 @@
             // Redraw Chart
             renderChart(selectedMonthsIdx);
 
+            // Populate Budget Comparison Panels
+            renderBudgetComparisonPanel(selectedMonthsIdx);
+
             // Populate Table
             renderTableRows(selectedMonthsIdx);
 
@@ -1241,6 +1382,76 @@
             
             const totalYoY = calcYoY(profitCurrSum, profitPrevSum);
             document.getElementById('stat-all-growth').innerText = `อัตราส่วนกำไรปี ${maxYear} ${totalYoY.startsWith('+') ? 'โตขึ้น' : 'ลดลง'} ${totalYoY.replace('+', '')} เทียบปี ${prevYear}`;
+        }
+
+        // Dynamic Budget vs Actual calculations and meter widgets rendering
+        function renderBudgetComparisonPanel(monthsIdx) {
+            let combinedBudgetRev = 0, combinedActualRev = 0;
+            let combinedBudgetExp = 0, combinedActualExp = 0;
+            let combinedBudgetProfit = 0, combinedActualProfit = 0;
+
+            selectedYears.forEach(yr => {
+                const yBudgets = activeBudgets[yr] || {};
+                combinedBudgetRev += yBudgets[4] || 0;
+                combinedBudgetExp += yBudgets[10] || 0;
+                combinedBudgetProfit += yBudgets[11] || 0;
+
+                currentDatabase.forEach(item => {
+                    if (item.year !== yr) return;
+                    let sumSelected = 0;
+                    monthsIdx.forEach(idx => {
+                        sumSelected += (item.data[idx] || 0);
+                    });
+
+                    if (item.id === 4) combinedActualRev += sumSelected;
+                    else if (item.id === 10) combinedActualExp += sumSelected;
+                    else if (item.id === 11) combinedActualProfit += sumSelected;
+                });
+            });
+
+            // Set Revenue comparisons
+            document.getElementById('comp-rev-budget').innerText = formatCurrency(combinedBudgetRev);
+            document.getElementById('comp-rev-actual').innerText = formatCurrency(combinedActualRev);
+            const revDiff = combinedActualRev - combinedBudgetRev;
+            const revDiffEl = document.getElementById('comp-rev-diff');
+            revDiffEl.innerText = (revDiff >= 0 ? '+' : '') + formatCurrency(revDiff);
+            revDiffEl.className = revDiff >= 0 ? "font-bold text-emerald-600" : "font-bold text-rose-500";
+
+            const revPercent = combinedBudgetRev > 0 ? (combinedActualRev / combinedBudgetRev) * 100 : 0;
+            document.getElementById('comp-rev-percent').innerText = `${revPercent.toFixed(1)}%`;
+            const revBar = document.getElementById('comp-rev-bar');
+            revBar.style.width = `${Math.min(revPercent, 100)}%`;
+            revBar.className = revPercent >= 90 ? "h-full bg-emerald-500 rounded-full transition-all" : "h-full bg-indigo-600 rounded-full transition-all";
+
+            // Set Expenses comparisons
+            document.getElementById('comp-exp-budget').innerText = formatCurrency(combinedBudgetExp);
+            document.getElementById('comp-exp-actual').innerText = formatCurrency(combinedActualExp);
+            const expDiff = combinedBudgetExp - combinedActualExp;
+            const expDiffEl = document.getElementById('comp-exp-diff');
+            expDiffEl.innerText = (expDiff >= 0 ? 'เซฟงบ ' : 'เกินงบ ') + formatCurrency(Math.abs(expDiff));
+            expDiffEl.className = expDiff >= 0 ? "font-bold text-emerald-600" : "font-bold text-rose-500";
+
+            const expPercent = combinedBudgetExp > 0 ? (combinedActualExp / combinedBudgetExp) * 100 : 0;
+            document.getElementById('comp-exp-percent').innerText = `${expPercent.toFixed(1)}%`;
+            const expBar = document.getElementById('comp-exp-bar');
+            expBar.style.width = `${Math.min(expPercent, 100)}%`;
+            expBar.className = expPercent > 100 ? "h-full bg-rose-500 rounded-full transition-all" : "h-full bg-emerald-500 rounded-full transition-all";
+            
+            document.getElementById('comp-exp-status-label').innerText = expPercent > 100 ? "⚠️ ใช้เกินงบประมาณขอตั้ง" : "อัตราการใช้งานงบ";
+
+            // Set Profit comparisons
+            document.getElementById('comp-profit-budget').innerText = formatCurrency(combinedBudgetProfit);
+            document.getElementById('comp-profit-actual').innerText = formatCurrency(combinedActualProfit);
+            const profitDiff = combinedActualProfit - combinedBudgetProfit;
+            const profitDiffEl = document.getElementById('comp-profit-diff');
+            profitDiffEl.innerText = (profitDiff >= 0 ? '+' : '') + formatCurrency(profitDiff);
+            profitDiffEl.className = profitDiff >= 0 ? "font-bold text-emerald-600" : "font-bold text-rose-500";
+
+            const profitPercent = combinedBudgetProfit > 0 ? (combinedActualProfit / combinedBudgetProfit) * 100 : 0;
+            document.getElementById('comp-profit-percent').innerText = `${profitPercent.toFixed(1)}%`;
+            const profitBar = document.getElementById('comp-profit-bar');
+            profitBar.style.width = `${Math.min(profitPercent, 100)}%`;
+            profitBar.className = profitPercent >= 100 ? "h-full bg-emerald-500 rounded-full transition-all" : "h-full bg-emerald-400 rounded-full transition-all";
         }
 
         // Generate and draw multi-dimensional chart
@@ -1592,7 +1803,7 @@
             const selectYear = document.getElementById('modal-select-year');
             
             selectYear.innerHTML = '';
-            activeYears.forEach(yr => {
+            activeYears.sort((a,b)=>a-b).forEach(yr => {
                 const opt = document.createElement('option');
                 opt.value = yr;
                 opt.innerText = `ปีงบประมาณ ${yr}`;
