@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ระบบแดชบอร์ดรายได้ค่าใช้จ่ายวิเคราะห์เปรียบเทียบเรียลไทม์</title>
+    <title>ระบบแดชบอร์ดรายรับ-รายจ่ายวิเคราะห์เปรียบเทียบงบประมาณ</title>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -75,11 +75,11 @@
                     <i class="fa-solid fa-file-invoice-dollar text-2xl"></i>
                 </div>
                 <div>
-                    <h1 class="text-lg md:text-2xl font-bold tracking-tight bg-gradient-to-r from-white via-slate-100 to-indigo-200 bg-clip-text text-transparent">ระบบแดชบอร์ดรายรับ-รายจ่ายและกำไรสุทธิ</h1>
+                    <h1 class="text-lg md:text-2xl font-bold tracking-tight bg-gradient-to-r from-white via-slate-100 to-indigo-200 bg-clip-text text-transparent">ระบบแดชบอร์ดเปรียบเทียบงบประมาณและรายรับ-รายจ่าย</h1>
                     <div class="flex flex-wrap items-center gap-x-3 gap-y-1 mt-0.5">
                         <p class="text-xs text-slate-300 flex items-center gap-1.5">
                             <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-                            เชื่อมโยงวิเคราะห์แบบ 11 มิติการเงินเรียลไทม์
+                            วิเคราะห์งบประมาณขอตั้ง & อัตราความสำเร็จเชิงลึกเรียลไทม์
                         </p>
                         <span class="text-slate-600 text-xs">|</span>
                         <!-- Developer Badge -->
@@ -93,12 +93,16 @@
             
             <!-- Quick Actions -->
             <div class="flex flex-wrap items-center gap-3 w-full lg:w-auto justify-end">
+                <button onclick="openBudgetModal()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-xs md:text-sm px-4 py-2 rounded-xl flex items-center gap-2 transition duration-200 shadow-md">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>จัดการงบประมาณประจำปี</span>
+                </button>
                 <a href="https://docs.google.com/spreadsheets/d/1BSDfHcG-xEZTzaLrEPDiOicpRD0UclE33WvU6H5swik/edit?usp=sharing" target="_blank" 
                    class="bg-slate-900/80 hover:bg-slate-900 border border-slate-800 text-slate-300 text-xs md:text-sm px-4 py-2 rounded-xl flex items-center gap-2 transition duration-200">
                     <i class="fa-solid fa-file-excel text-emerald-400"></i>
                     <span>ต้นฉบับ Google Sheets</span>
                 </a>
-                <button id="btn-sync" onclick="fetchLiveData()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-medium text-xs md:text-sm px-4 py-2 rounded-xl flex items-center gap-2 transition duration-200 shadow-md">
+                <button id="btn-sync" onclick="fetchLiveData()" class="bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-500/30 text-indigo-200 font-medium text-xs md:text-sm px-4 py-2 rounded-xl flex items-center gap-2 transition duration-200">
                     <i id="sync-icon" class="fa-solid fa-arrow-rotate-right"></i>
                     <span>อัปเดตข้อมูล</span>
                 </button>
@@ -128,42 +132,51 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
             <!-- KPI 1: รวมรายรับสะสม -->
             <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-premium flex items-start justify-between transition hover:shadow-lg">
-                <div>
+                <div class="w-full">
                     <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">รวมรายได้สะสม (YTD)</p>
                     <h3 id="stat-revenue-total" class="text-2xl font-bold text-slate-900 mt-2">฿0.00</h3>
-                    <p id="stat-revenue-yoy" class="text-xs text-emerald-600 font-medium mt-1.5 flex items-center gap-1">
-                        <i class="fa-solid fa-trend-up"></i> <span>--% YoY</span>
-                    </p>
+                    <div class="flex items-center justify-between mt-2.5">
+                        <span id="stat-revenue-yoy" class="text-[11px] text-emerald-600 font-medium flex items-center gap-1">
+                            <i class="fa-solid fa-trend-up"></i> <span>--% YoY</span>
+                        </span>
+                        <span id="stat-revenue-achievement" class="text-[11px] text-indigo-600 font-bold bg-indigo-50 px-2 py-0.5 rounded-md">สำเร็จ --%</span>
+                    </div>
                 </div>
-                <div class="bg-indigo-50 text-indigo-600 p-3 rounded-xl">
+                <div class="bg-indigo-50 text-indigo-600 p-3 rounded-xl ml-3">
                     <i class="fa-solid fa-hand-holding-dollar text-xl"></i>
                 </div>
             </div>
 
             <!-- KPI 2: รวมรายจ่ายสะสม -->
             <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-premium flex items-start justify-between transition hover:shadow-lg">
-                <div>
+                <div class="w-full">
                     <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">รวมค่าใช้จ่ายสะสม (YTD)</p>
                     <h3 id="stat-expense-total" class="text-2xl font-bold text-slate-900 mt-2">฿0.00</h3>
-                    <p id="stat-expense-yoy" class="text-xs text-rose-600 font-medium mt-1.5 flex items-center gap-1">
-                        <i class="fa-solid fa-trend-down"></i> <span>--% YoY</span>
-                    </p>
+                    <div class="flex items-center justify-between mt-2.5">
+                        <span id="stat-expense-yoy" class="text-[11px] text-rose-600 font-medium flex items-center gap-1">
+                            <i class="fa-solid fa-trend-down"></i> <span>--% YoY</span>
+                        </span>
+                        <span id="stat-expense-achievement" class="text-[11px] text-rose-600 font-bold bg-rose-50 px-2 py-0.5 rounded-md">ใช้งาน --%</span>
+                    </div>
                 </div>
-                <div class="bg-rose-50 text-rose-600 p-3 rounded-xl">
+                <div class="bg-rose-50 text-rose-600 p-3 rounded-xl ml-3">
                     <i class="fa-solid fa-file-invoice text-xl"></i>
                 </div>
             </div>
 
             <!-- KPI 3: กำไร (ขาดทุน) สุทธิสะสม -->
             <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-premium flex items-start justify-between transition hover:shadow-lg">
-                <div>
+                <div class="w-full">
                     <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">กำไรสุทธิสะสม (YTD)</p>
                     <h3 id="stat-profit-total" class="text-2xl font-bold text-emerald-600 mt-2">฿0.00</h3>
-                    <p id="stat-profit-yoy" class="text-xs text-emerald-600 font-medium mt-1.5 flex items-center gap-1">
-                        <i class="fa-solid fa-trend-up"></i> <span>--% YoY</span>
-                    </p>
+                    <div class="flex items-center justify-between mt-2.5">
+                        <span id="stat-profit-yoy" class="text-[11px] text-emerald-600 font-medium flex items-center gap-1">
+                            <i class="fa-solid fa-trend-up"></i> <span>--% YoY</span>
+                        </span>
+                        <span id="stat-profit-achievement" class="text-[11px] text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded-md">สำเร็จ --%</span>
+                    </div>
                 </div>
-                <div class="bg-emerald-50 text-emerald-600 p-3 rounded-xl">
+                <div class="bg-emerald-50 text-emerald-600 p-3 rounded-xl ml-3">
                     <i class="fa-solid fa-sack-dollar text-xl"></i>
                 </div>
             </div>
@@ -173,7 +186,7 @@
                 <div>
                     <p class="text-[11px] font-bold text-indigo-300 uppercase tracking-wider">อัตรากำไรสุทธิ (Margin %)</p>
                     <h3 id="stat-profit-margin" class="text-2xl font-bold text-emerald-400 mt-2">0.00%</h3>
-                    <p id="stat-all-growth" class="text-xs text-slate-300 mt-1.5">
+                    <p id="stat-all-growth" class="text-[10px] text-slate-300 mt-2.5 leading-relaxed">
                         คำนวณตามประเภทข้อมูลที่วิเคราะห์
                     </p>
                 </div>
@@ -209,7 +222,7 @@
                     </div>
                 </div>
 
-                <!-- Categories Selector (Expanded 11 Items) -->
+                <!-- Categories Selector (Expanded 11 Items with Dynamic Color Legends) -->
                 <div>
                     <div class="flex items-center justify-between mb-2">
                         <label class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider">ประเภทมิติการเงิน (11 ประเภท)</label>
@@ -220,24 +233,28 @@
                         </div>
                     </div>
                     
-                    <div class="space-y-2 text-xs max-h-[300px] overflow-y-auto pr-1 custom-scrollbar">
+                    <div class="space-y-2 text-xs max-h-[260px] overflow-y-auto pr-1 custom-scrollbar">
                         <!-- Group 1: Revenues -->
                         <div class="p-2 bg-slate-50/70 rounded-xl mb-1">
                             <span class="text-[10px] font-bold text-indigo-500 uppercase tracking-wider mb-1 block">ส่วนรายรับ (Revenues)</span>
-                            <label class="flex items-center gap-2.5 cursor-pointer hover:bg-slate-100 p-1 rounded transition">
+                            <label class="flex items-center gap-2 cursor-pointer hover:bg-slate-100 p-1 rounded transition">
                                 <input type="checkbox" id="chk-cat-1" checked class="w-3.5 h-3.5 text-indigo-600 border-slate-200 rounded focus:ring-indigo-500" onchange="updateDashboard()">
+                                <span id="cat-dot-1" class="w-2.5 h-2.5 rounded-full flex-shrink-0 transition-colors duration-300" style="background-color: #cbd5e1;"></span>
                                 <span class="font-medium text-slate-700">1. ดอกเบี้ยรับเงินกู้</span>
                             </label>
-                            <label class="flex items-center gap-2.5 cursor-pointer hover:bg-slate-100 p-1 rounded transition">
+                            <label class="flex items-center gap-2 cursor-pointer hover:bg-slate-100 p-1 rounded transition">
                                 <input type="checkbox" id="chk-cat-2" checked class="w-3.5 h-3.5 text-emerald-600 border-slate-200 rounded focus:ring-indigo-500" onchange="updateDashboard()">
+                                <span id="cat-dot-2" class="w-2.5 h-2.5 rounded-full flex-shrink-0 transition-colors duration-300" style="background-color: #cbd5e1;"></span>
                                 <span class="font-medium text-slate-700">2. ดอกเบี้ยรับ & เงินลงทุน</span>
                             </label>
-                            <label class="flex items-center gap-2.5 cursor-pointer hover:bg-slate-100 p-1 rounded transition">
+                            <label class="flex items-center gap-2 cursor-pointer hover:bg-slate-100 p-1 rounded transition">
                                 <input type="checkbox" id="chk-cat-3" checked class="w-3.5 h-3.5 text-pink-600 border-slate-200 rounded focus:ring-indigo-500" onchange="updateDashboard()">
+                                <span id="cat-dot-3" class="w-2.5 h-2.5 rounded-full flex-shrink-0 transition-colors duration-300" style="background-color: #cbd5e1;"></span>
                                 <span class="font-medium text-slate-700">3. รายได้อื่น</span>
                             </label>
-                            <label class="flex items-center gap-2.5 cursor-pointer hover:bg-slate-100 p-1 rounded transition">
+                            <label class="flex items-center gap-2 cursor-pointer hover:bg-slate-100 p-1 rounded transition">
                                 <input type="checkbox" id="chk-cat-4" checked class="w-3.5 h-3.5 text-indigo-800 border-slate-200 rounded focus:ring-indigo-500" onchange="updateDashboard()">
+                                <span id="cat-dot-4" class="w-2.5 h-2.5 rounded-full flex-shrink-0 transition-colors duration-300" style="background-color: #cbd5e1;"></span>
                                 <span class="font-bold text-indigo-900">4. รวมรายได้</span>
                             </label>
                         </div>
@@ -245,28 +262,34 @@
                         <!-- Group 2: Expenses -->
                         <div class="p-2 bg-slate-50/70 rounded-xl mb-1">
                             <span class="text-[10px] font-bold text-rose-500 uppercase tracking-wider mb-1 block">ส่วนรายจ่าย (Expenses)</span>
-                            <label class="flex items-center gap-2.5 cursor-pointer hover:bg-slate-100 p-1 rounded transition">
+                            <label class="flex items-center gap-2 cursor-pointer hover:bg-slate-100 p-1 rounded transition">
                                 <input type="checkbox" id="chk-cat-5" checked class="w-3.5 h-3.5 text-amber-600 border-slate-200 rounded focus:ring-indigo-500" onchange="updateDashboard()">
+                                <span id="cat-dot-5" class="w-2.5 h-2.5 rounded-full flex-shrink-0 transition-colors duration-300" style="background-color: #cbd5e1;"></span>
                                 <span class="font-medium text-slate-700">5. ดอกเบี้ยจ่าย</span>
                             </label>
-                            <label class="flex items-center gap-2.5 cursor-pointer hover:bg-slate-100 p-1 rounded transition">
+                            <label class="flex items-center gap-2 cursor-pointer hover:bg-slate-100 p-1 rounded transition">
                                 <input type="checkbox" id="chk-cat-6" checked class="w-3.5 h-3.5 text-red-600 border-slate-200 rounded focus:ring-indigo-500" onchange="updateDashboard()">
+                                <span id="cat-dot-6" class="w-2.5 h-2.5 rounded-full flex-shrink-0 transition-colors duration-300" style="background-color: #cbd5e1;"></span>
                                 <span class="font-medium text-slate-700">6. เจ้าหน้าที่</span>
                             </label>
-                            <label class="flex items-center gap-2.5 cursor-pointer hover:bg-slate-100 p-1 rounded transition">
+                            <label class="flex items-center gap-2 cursor-pointer hover:bg-slate-100 p-1 rounded transition">
                                 <input type="checkbox" id="chk-cat-7" checked class="w-3.5 h-3.5 text-cyan-600 border-slate-200 rounded focus:ring-indigo-500" onchange="updateDashboard()">
+                                <span id="cat-dot-7" class="w-2.5 h-2.5 rounded-full flex-shrink-0 transition-colors duration-300" style="background-color: #cbd5e1;"></span>
                                 <span class="font-medium text-slate-700">7. อาคารสถานที่</span>
                             </label>
-                            <label class="flex items-center gap-2.5 cursor-pointer hover:bg-slate-100 p-1 rounded transition">
+                            <label class="flex items-center gap-2 cursor-pointer hover:bg-slate-100 p-1 rounded transition">
                                 <input type="checkbox" id="chk-cat-8" checked class="w-3.5 h-3.5 text-violet-600 border-slate-200 rounded focus:ring-indigo-500" onchange="updateDashboard()">
+                                <span id="cat-dot-8" class="w-2.5 h-2.5 rounded-full flex-shrink-0 transition-colors duration-300" style="background-color: #cbd5e1;"></span>
                                 <span class="font-medium text-slate-700">8. สมาชิก</span>
                             </label>
-                            <label class="flex items-center gap-2.5 cursor-pointer hover:bg-slate-100 p-1 rounded transition">
+                            <label class="flex items-center gap-2 cursor-pointer hover:bg-slate-100 p-1 rounded transition">
                                 <input type="checkbox" id="chk-cat-9" checked class="w-3.5 h-3.5 text-fuchsia-600 border-slate-200 rounded focus:ring-indigo-500" onchange="updateDashboard()">
+                                <span id="cat-dot-9" class="w-2.5 h-2.5 rounded-full flex-shrink-0 transition-colors duration-300" style="background-color: #cbd5e1;"></span>
                                 <span class="font-medium text-slate-700">9. การดำเนินงาน</span>
                             </label>
-                            <label class="flex items-center gap-2.5 cursor-pointer hover:bg-slate-100 p-1 rounded transition">
+                            <label class="flex items-center gap-2 cursor-pointer hover:bg-slate-100 p-1 rounded transition">
                                 <input type="checkbox" id="chk-cat-10" checked class="w-3.5 h-3.5 text-slate-800 border-slate-200 rounded focus:ring-indigo-500" onchange="updateDashboard()">
+                                <span id="cat-dot-10" class="w-2.5 h-2.5 rounded-full flex-shrink-0 transition-colors duration-300" style="background-color: #cbd5e1;"></span>
                                 <span class="font-bold text-slate-900">10. รวมค่าใช้จ่ายทั้งสิ้น</span>
                             </label>
                         </div>
@@ -274,8 +297,9 @@
                         <!-- Group 3: Net Result -->
                         <div class="p-2 bg-emerald-50/50 rounded-xl">
                             <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider mb-1 block">ส่วนผลลัพธ์สุทธิ (Net Profit)</span>
-                            <label class="flex items-center gap-2.5 cursor-pointer hover:bg-slate-100 p-1 rounded transition">
+                            <label class="flex items-center gap-2 cursor-pointer hover:bg-slate-100 p-1 rounded transition">
                                 <input type="checkbox" id="chk-cat-11" checked class="w-3.5 h-3.5 text-emerald-600 border-slate-200 rounded focus:ring-indigo-500" onchange="updateDashboard()">
+                                <span id="cat-dot-11" class="w-2.5 h-2.5 rounded-full flex-shrink-0 transition-colors duration-300" style="background-color: #cbd5e1;"></span>
                                 <span class="font-bold text-emerald-700">11. กำไร (ขาดทุน) สุทธิ</span>
                             </label>
                         </div>
@@ -297,6 +321,7 @@
                         <option value="line" selected>📈 กราฟเส้นแสดงแนวโน้ม (Line)</option>
                         <option value="bar">📊 กราฟแท่งเปรียบเทียบกลุ่ม (Bar)</option>
                         <option value="bar-stacked">🧱 กราฟสัดส่วนซ้อนกัน (Stacked Bar)</option>
+                        <option value="actual-budget">⚖️ ยอดจริง เทียบ งบประมาณ (Actual vs Budget)</option>
                     </select>
                 </div>
 
@@ -326,9 +351,9 @@
                         <div>
                             <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
                                 <i class="fa-solid fa-chart-column text-indigo-600"></i>
-                                <span>รายงานสถิติเปรียบเทียบแนวโน้มและสัดส่วนรายรับรายจ่าย</span>
+                                <span>รายงานสถิติเปรียบเทียบแนวโน้มและสัดส่วนงบประมาณ</span>
                             </h3>
-                            <p class="text-xs text-slate-400 mt-0.5">วิเคราะห์โครงสร้างงบประมาณ ดอกเบี้ย และรายได้ลงทุนสะสมรายเดือน</p>
+                            <p class="text-xs text-slate-400 mt-0.5">วิเคราะห์โครงสร้างงบประมาณ ดอกเบี้ย และรายได้ลงทุนสะสมรายเดือนเทียบกับเป้าหมายที่ตั้งไว้</p>
                         </div>
                         <div class="flex items-center gap-2 bg-slate-50 p-1.5 rounded-xl text-xs">
                             <span id="data-source-badge" class="bg-amber-500 text-slate-950 text-[10px] font-extrabold px-2.5 py-1 rounded-lg uppercase flex items-center gap-1.5 transition">
@@ -348,11 +373,11 @@
                         <div>
                             <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
                                 <i class="fa-solid fa-table-list text-indigo-600"></i>
-                                <span>วิเคราะห์รายประเภทข้อมูล 11 มิติการเงินอย่างละเอียด</span>
+                                <span>วิเคราะห์รายประเภทข้อมูล 11 มิติการเงินและงบประมาณขอตั้ง</span>
                             </h3>
-                            <p class="text-[11px] text-slate-500">แจกแจงรายการทั้งหมดและประเมินระดับสัดส่วนการเงินของปีงบประมาณ</p>
+                            <p class="text-[11px] text-slate-500">ประเมินสัดส่วนผลการดำเนินงานเป็นร้อยละของเป้าหมายความสำเร็จแยกตามรายประเภท</p>
                         </div>
-                        <span class="text-xs text-slate-500 font-medium">แบ่งกลุ่มรายรับ-รายจ่ายที่เกิดขึ้น</span>
+                        <span class="text-xs text-slate-500 font-medium">แบ่งกลุ่มรายรับ-รายจ่ายที่เกิดขึ้นจริง</span>
                     </div>
 
                     <!-- Dynamic Card List Container -->
@@ -371,11 +396,16 @@
                 <div>
                     <h3 class="font-bold text-slate-800 text-base flex items-center gap-2">
                         <i class="fa-solid fa-file-invoice-dollar text-indigo-600"></i>
-                        <span>ตารางแสดงข้อมูลแจกแจงวิเคราะห์รายเดือน (บาท)</span>
+                        <span>ตารางแสดงข้อมูลแจกแจงวิเคราะห์งบประมาณและรายเดือน (บาท)</span>
                     </h3>
-                    <p class="text-xs text-slate-400 mt-1">ตารางคำนวณและประมวลผลเปรียบเทียบปีงบประมาณอัตโนมัติตามข้อมูลที่บันทึกจริง</p>
+                    <p class="text-xs text-slate-400 mt-1">ตารางคำนวณและประมวลผลเปรียบเทียบ อัตราความสำเร็จ (%) แบบสมบูรณ์เชิงตัวเลข</p>
                 </div>
                 <div class="flex items-center gap-3">
+                    <!-- Column Toggle button for easy overview -->
+                    <button onclick="toggleMonthColumns()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs px-4 py-2 rounded-xl flex items-center gap-2 font-bold transition shadow-sm">
+                        <i id="toggle-col-icon" class="fa-solid fa-eye-slash"></i>
+                        <span id="toggle-col-text">ย่อมุมมอง (ซ่อนรายเดือน)</span>
+                    </button>
                     <button onclick="exportToExcel()" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs px-4 py-2 rounded-xl flex items-center gap-2 font-bold transition shadow-sm">
                         <i class="fa-solid fa-file-arrow-down"></i>
                         <span>ส่งออกเป็น CSV</span>
@@ -389,19 +419,22 @@
                         <tr class="bg-slate-50/70 border-b border-slate-100 text-[11px] text-slate-400 uppercase tracking-wider">
                             <th class="p-4 font-bold text-left">ประเภทงบประมาณและข้อมูลการเงิน</th>
                             <th class="p-4 font-bold text-center">ปี</th>
-                            <th class="p-3 font-bold text-right">ต.ค.</th>
-                            <th class="p-3 font-bold text-right">พ.ย.</th>
-                            <th class="p-3 font-bold text-right">ธ.ค.</th>
-                            <th class="p-3 font-bold text-right">ม.ค.</th>
-                            <th class="p-3 font-bold text-right">ก.พ.</th>
-                            <th class="p-3 font-bold text-right">มี.ค.</th>
-                            <th class="p-3 font-bold text-right">เม.ย.</th>
-                            <th class="p-3 font-bold text-right">พ.ค.</th>
-                            <th class="p-3 font-bold text-right">มิ.ย.</th>
-                            <th class="p-3 font-bold text-right">ก.ค.</th>
-                            <th class="p-3 font-bold text-right">ส.ค.</th>
-                            <th class="p-3 font-bold text-right">ก.ย.</th>
-                            <th class="p-4 font-bold text-right bg-indigo-50/50 text-indigo-900 rounded-tr-lg">ยอดรวมสะสม</th>
+                            <th class="p-4 font-bold text-right text-indigo-900 bg-indigo-50/30">งบประมาณที่ขอตั้ง</th>
+                            <!-- Monthly Headers with class definition for toggling -->
+                            <th class="p-3 font-bold text-right month-header-col">ต.ค.</th>
+                            <th class="p-3 font-bold text-right month-header-col">พ.ย.</th>
+                            <th class="p-3 font-bold text-right month-header-col">ธ.ค.</th>
+                            <th class="p-3 font-bold text-right month-header-col">ม.ค.</th>
+                            <th class="p-3 font-bold text-right month-header-col">ก.พ.</th>
+                            <th class="p-3 font-bold text-right month-header-col">มี.ค.</th>
+                            <th class="p-3 font-bold text-right month-header-col">เม.ย.</th>
+                            <th class="p-3 font-bold text-right month-header-col">พ.ค.</th>
+                            <th class="p-3 font-bold text-right month-header-col">มิ.ย.</th>
+                            <th class="p-3 font-bold text-right month-header-col">ก.ค.</th>
+                            <th class="p-3 font-bold text-right month-header-col">ส.ค.</th>
+                            <th class="p-3 font-bold text-right month-header-col">ก.ย.</th>
+                            <th class="p-4 font-bold text-right bg-emerald-50/30 text-emerald-950">ยอดรวมสะสม</th>
+                            <th class="p-4 font-bold text-right bg-indigo-600 text-white rounded-tr-lg text-center">ร้อยละผลงาน</th>
                         </tr>
                     </thead>
                     <tbody id="table-data-rows" class="divide-y divide-slate-100 font-medium text-xs">
@@ -412,6 +445,105 @@
         </div>
 
     </main>
+
+    <!-- Interactive Budget Settings Modal -->
+    <div id="budget-modal" class="hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm transition-opacity duration-300">
+        <div class="bg-white rounded-3xl w-full max-w-2xl shadow-2xl border border-slate-100 overflow-hidden flex flex-col max-h-[90vh]">
+            <!-- Modal Header -->
+            <div class="bg-gradient-to-r from-slate-900 to-indigo-950 p-6 text-white flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="p-2 bg-white/10 rounded-xl text-indigo-400">
+                        <i class="fa-solid fa-sliders text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-base">จัดการงบประมาณประจำปีงบประมาณ</h3>
+                        <p class="text-[11px] text-slate-300">ตั้งค่าเป้าหมายเพื่อคำนวณร้อยละผลงานสะสม</p>
+                    </div>
+                </div>
+                <button onclick="closeBudgetModal()" class="text-slate-300 hover:text-white transition">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+
+            <!-- Modal Content Form -->
+            <div class="p-6 overflow-y-auto custom-scrollbar flex-grow space-y-5">
+                <div class="flex items-center justify-between bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
+                    <label class="text-xs font-bold text-slate-600 uppercase">เลือกปีงบประมาณที่ต้องการปรับปรุง</label>
+                    <select id="modal-select-year" onchange="loadBudgetValuesForSelectedYear()" class="text-xs border-slate-200 rounded-lg p-1.5 font-bold text-slate-700 bg-white">
+                        <!-- Filled dynamically -->
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Column 1: Revenue Budget Inputs -->
+                    <div class="space-y-3 bg-indigo-50/20 p-4 rounded-2xl border border-indigo-50">
+                        <span class="text-[10px] font-bold text-indigo-600 uppercase tracking-wider block border-b border-indigo-100 pb-1.5">งบประมาณรายรับ (Revenues)</span>
+                        <div>
+                            <label class="block text-[11px] text-slate-500 font-bold mb-1">1. ดอกเบี้ยรับเงินกู้</label>
+                            <input type="number" id="input-budget-1" class="w-full text-xs p-2.5 border border-slate-200 rounded-xl font-bold text-slate-700" oninput="calculateModalTotals()">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-slate-500 font-bold mb-1">2. ดอกเบี้ยรับ & เงินลงทุน</label>
+                            <input type="number" id="input-budget-2" class="w-full text-xs p-2.5 border border-slate-200 rounded-xl font-bold text-slate-700" oninput="calculateModalTotals()">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-slate-500 font-bold mb-1">3. รายได้อื่น</label>
+                            <input type="number" id="input-budget-3" class="w-full text-xs p-2.5 border border-slate-200 rounded-xl font-bold text-slate-700" oninput="calculateModalTotals()">
+                        </div>
+                        <div class="pt-2 border-t border-indigo-100">
+                            <div class="flex items-center justify-between text-xs font-extrabold text-indigo-950">
+                                <span>4. รวมรายได้ทั้งหมด</span>
+                                <span id="label-budget-4">฿0.00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Expense Budget Inputs -->
+                    <div class="space-y-3 bg-rose-50/20 p-4 rounded-2xl border border-rose-50">
+                        <span class="text-[10px] font-bold text-rose-600 uppercase tracking-wider block border-b border-rose-100 pb-1.5">งบประมาณรายจ่าย (Expenses)</span>
+                        <div>
+                            <label class="block text-[11px] text-slate-500 font-bold mb-1">5. ดอกเบี้ยจ่าย</label>
+                            <input type="number" id="input-budget-5" class="w-full text-xs p-2.5 border border-slate-200 rounded-xl font-bold text-slate-700" oninput="calculateModalTotals()">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-slate-500 font-bold mb-1">6. เจ้าหน้าที่</label>
+                            <input type="number" id="input-budget-6" class="w-full text-xs p-2.5 border border-slate-200 rounded-xl font-bold text-slate-700" oninput="calculateModalTotals()">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-slate-500 font-bold mb-1">7. อาคารสถานที่</label>
+                            <input type="number" id="input-budget-7" class="w-full text-xs p-2.5 border border-slate-200 rounded-xl font-bold text-slate-700" oninput="calculateModalTotals()">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-slate-500 font-bold mb-1">8. สมาชิก</label>
+                            <input type="number" id="input-budget-8" class="w-full text-xs p-2.5 border border-slate-200 rounded-xl font-bold text-slate-700" oninput="calculateModalTotals()">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-slate-500 font-bold mb-1">9. การดำเนินงาน</label>
+                            <input type="number" id="input-budget-9" class="w-full text-xs p-2.5 border border-slate-200 rounded-xl font-bold text-slate-700" oninput="calculateModalTotals()">
+                        </div>
+                        <div class="pt-2 border-t border-rose-100">
+                            <div class="flex items-center justify-between text-xs font-extrabold text-rose-950">
+                                <span>10. รวมค่าใช้จ่ายสะสม</span>
+                                <span id="label-budget-10">฿0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Resulting Profit target -->
+                <div class="bg-emerald-50 border border-emerald-100 p-4 rounded-2xl flex items-center justify-between font-bold text-xs">
+                    <span class="text-emerald-800">11. เป้าหมาย กำไร (ขาดทุน) สุทธิขอตั้ง</span>
+                    <span id="label-budget-11" class="text-sm font-extrabold text-emerald-950">฿0.00</span>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="bg-slate-50 border-t border-slate-100 p-4 flex items-center justify-end gap-3.5">
+                <button onclick="closeBudgetModal()" class="text-xs font-bold text-slate-500 px-4 py-2 hover:bg-slate-100 rounded-xl transition">ยกเลิก</button>
+                <button onclick="saveBudgetsFromModal()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs px-5 py-2.5 rounded-xl shadow-md transition">บันทึกงบประมาณ</button>
+            </div>
+        </div>
+    </div>
 
     <!-- Footer Section with profile developer details -->
     <footer class="bg-slate-900 text-slate-300 py-10 border-t border-slate-800 mt-auto">
@@ -424,8 +556,8 @@
                         <i class="fa-solid fa-code-branch text-xl"></i>
                     </div>
                     <div>
-                        <h4 class="font-bold text-white text-sm">ระบบแดชบอร์ดบริหารงบประมาณระดับสูง</h4>
-                        <p class="text-[11px] text-slate-400 mt-0.5">พัฒนาระบบคัดกรองวิเคราะห์แบบ 11 มิติเชิงลึก & Auto Calculation</p>
+                        <h4 class="font-bold text-white text-sm">ระบบสรุปงบประมาณและข้อมูลการเงินระดับสูง</h4>
+                        <p class="text-[11px] text-slate-400 mt-0.5">พัฒนาระบบคำนวณและสัดส่วนความคืบหน้าแบบบูรณาการรายสัปดาห์</p>
                     </div>
                 </div>
 
@@ -444,7 +576,7 @@
                 <!-- Right: Quick Specs -->
                 <div class="flex flex-col md:items-end text-xs text-slate-400 gap-1.5">
                     <span class="flex items-center gap-1.5"><i class="fa-solid fa-shield-halved text-emerald-400 text-[10px]"></i> ทำงานแบบ Web Sandbox ปลอดภัยสูงสุด</span>
-                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-bolt text-indigo-400 text-[10px]"></i> ประมวลผลข้อมูล Real-time ในเบื้องหลัง</span>
+                    <span class="flex items-center gap-1.5"><i class="fa-solid fa-bolt text-indigo-400 text-[10px]"></i> อัตราการคำนวณเปอร์เซ็นต์แบบ Dynamic Real-time</span>
                 </div>
 
             </div>
@@ -452,7 +584,7 @@
             <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
                 <p>© 2026 ระบบการสรุปและเชื่อมโยงแดชบอร์ดเชิงพาณิชย์ | สนับสนุนการวิเคราะห์พอร์ทัลข้อมูลสหกรณ์ออมทรัพย์สตูล</p>
                 <div class="flex items-center gap-3">
-                    <span>อัปเดตระบบวิเคราะห์ 11 หมวดหมู่ล่าสุดเรียบร้อยแล้ว</span>
+                    <span>อัปเดตระบบวิเคราะห์ 11 มิติล่าสุดเรียบร้อยแล้ว</span>
                 </div>
             </div>
         </div>
@@ -503,29 +635,89 @@
             { id: 9, name: "การดำเนินงาน", year: 2569, data: [290000.00, 280000.00, 300000.00, 285000.00, 295000.00, 310000.00, 280000.00, 330000.00, 300000.00, 0.00, 0.00, 0.00] }
         ];
 
-        // Active State
+        // Default budgets values for each Category ID and Year
+        const fallbackBudgets = {
+            2567: {
+                1: 95000000, 2: 3000000, 3: 150000, 4: 98150000,
+                5: 25000000, 6: 6000000, 7: 1800000, 8: 1200000, 9: 3400000,
+                10: 37400000, 11: 60750000
+            },
+            2568: {
+                1: 105000000, 2: 4000000, 3: 200000, 4: 109200000,
+                5: 27000000, 6: 6500000, 7: 2000000, 8: 1400000, 9: 3600000,
+                10: 40500000, 11: 68700000
+            },
+            2569: {
+                1: 110000000, 2: 5000000, 3: 250000, 4: 115250000,
+                5: 28000000, 6: 7000000, 7: 2200000, 8: 1500000, 9: 3800000,
+                10: 42500000, 11: 72750000
+            }
+        };
+
+        // Active Application State
         let currentDatabase = JSON.parse(JSON.stringify(fallbackDatabase));
         let activeYears = [2567, 2568, 2569]; 
         let selectedYears = [2567, 2568, 2569]; 
         let viewMode = 'dashboard'; 
+        let showMonthlyDetails = true; 
 
-        const monthsThai = ['ต.ค.', 'พ.ย.', 'ธ.ค.', 'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.'];
-        
-        // High-Contrast Category Primary Colors (Clearly distinguishable)
-        const categoryColors = {
-            1: '#2563eb',  // 1. ดอกเบี้ยรับเงินกู้ (Deep Blue)
-            2: '#10b981',  // 2. ดอกเบี้ยรับและผลตอบแทนจากเงินลงทุน (Emerald)
-            3: '#ec4899',  // 3. รายได้อื่น (Pink/Magenta)
-            4: '#4f46e5',  // 4. รวมรายได้ (Indigo)
-            5: '#f59e0b',  // 5. ดอกเบี้ยจ่าย (Amber)
-            6: '#ef4444',  // 6. เจ้าหน้าที่ (Red)
-            7: '#06b6d4',  // 7. อาคารสถานที่ (Cyan)
-            8: '#8b5cf6',  // 8. สมาชิก (Purple)
-            9: '#d946ef',  // 9. การดำเนินงาน (Fuchsia)
-            10: '#475569', // 10. รวมค่าใช้จ่ายทั้งสิ้น (Slate)
-            11: '#10b981'  // 11. กำไร (ขาดทุน) สุทธิ (Lime Green)
+        // HIGH CONTRAST UNIQUE COLORS (33 Unique Colors, No overlap, very distinct)
+        const colorMatrix = {
+            2567: {
+                1: '#e6194b',  // ดอกเบี้ยรับเงินกู้ - แดงสว่าง (Red)
+                2: '#3cb44b',  // ดอกเบี้ยรับและผลตอบแทนจากเงินลงทุน - เขียวสด (Green)
+                3: '#ffe119',  // รายได้อื่น - เหลืองสว่าง (Yellow)
+                4: '#4363d8',  // รวมรายได้ - น้ำเงินสด (Blue)
+                5: '#f58231',  // ดอกเบี้ยจ่าย - ส้มสด (Orange)
+                6: '#911eb4',  // เจ้าหน้าที่ - ม่วงรอยัล (Purple)
+                7: '#42d4f4',  // อาคารสถานที่ - ฟ้าไซอันสว่าง (Cyan)
+                8: '#f032e6',  // สมาชิก - ชมพูเข้มมาเจนต้า (Magenta)
+                9: '#bfef45',  // การดำเนินงาน - เขียวมะนาวไลม์ (Lime)
+                10: '#469990', // รวมค่าใช้จ่ายทั้งสิ้น - เขียวหัวเป็ดหม่น (Teal)
+                11: '#9a6324'  // กำไร (ขาดทุน) สุทธิ - น้ำตาลทอง (Brown)
+            },
+            2568: {
+                1: '#fabed4',  // ดอกเบี้ยรับเงินกู้ - ชมพูพาสเทล (Pink)
+                2: '#dcbeff',  // ดอกเบี้ยรับและผลตอบแทนจากเงินลงทุน - ลาเวนเดอร์ (Lavender)
+                3: '#ffd8b1',  // รายได้อื่น - ส้มพีช/แอปริคอต (Apricot)
+                4: '#000075',  // รวมรายได้ - น้ำเงินกรมท่าเข้ม (Navy)
+                5: '#a9a9a9',  // ดอกเบี้ยจ่าย - เทากลาง (Grey)
+                6: '#800000',  // เจ้าหน้าที่ - แดงมารูนเข้ม (Maroon)
+                7: '#aaffc3',  // อาคารสถานที่ - เขียวมิ้นต์อ่อน (Mint)
+                8: '#808000',  // สมาชิก - เขียวมะกอก/โอลีฟ (Olive)
+                9: '#ff7f50',  // การดำเนินงาน - ส้มปะการัง/คอรัล (Coral)
+                10: '#4b0082', // รวมค่าใช้จ่ายทั้งสิ้น - ม่วงครามเข้ม (Indigo)
+                11: '#40e0d0'  // กำไร (ขาดทุน) สุทธิ - ฟ้าเทอร์ควอยส์ (Turquoise)
+            },
+            2569: {
+                1: '#ff69b4',  // ดอกเบี้ยรับเงินกู้ - ชมพูสด (Hot Pink)
+                2: '#87ceeb',  // ดอกเบี้ยรับและผลตอบแทนจากเงินลงทุน - ฟ้าอ่อน (Sky Blue)
+                3: '#228b22',  // รายได้อื่น - เขียวป่าไม้ (Forest Green)
+                4: '#ffd700',  // รวมรายได้ - เหลืองทองคำ (Gold)
+                5: '#ee82ee',  // ดอกเบี้ยจ่าย - ม่วงอ่อน (Violet)
+                6: '#d2691e',  // เจ้าหน้าที่ - น้ำตาลช็อกโกแลต (Chocolate)
+                7: '#708090',  // อาคารสถานที่ - เทาอมน้ำเงิน (Slate Gray)
+                8: '#ff4500',  // สมาชิก - แดงส้ม (Orange Red)
+                9: '#00ff7f',  // การดำเนินงาน - เขียวสปริงกรีน (Spring Green)
+                10: '#ff8c00', // รวมค่าใช้จ่ายทั้งสิ้น - ส้มเข้ม (Dark Orange)
+                11: '#32cd32'  // กำไร (ขาดทุน) สุทธิ - เขียวมะนาวสด (Lime Green)
+            }
         };
 
+        // Initialize active budgets from LocalStorage or Fallback
+        let activeBudgets = {};
+        try {
+            const savedBudgets = localStorage.getItem('damrong_coop_budgets');
+            if (savedBudgets) {
+                activeBudgets = JSON.parse(savedBudgets);
+            } else {
+                activeBudgets = JSON.parse(JSON.stringify(fallbackBudgets));
+            }
+        } catch (e) {
+            activeBudgets = JSON.parse(JSON.stringify(fallbackBudgets));
+        }
+
+        const monthsThai = ['ต.ค.', 'พ.ย.', 'ธ.ค.', 'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.'];
         let myChart = null;
 
         // Initialize App
@@ -599,39 +791,63 @@
             updateDashboard();
         }
 
-        // Custom HSL color generation for future dynamically discovered years
         function getColorForSeries(catId, year) {
-            const baseColor = categoryColors[catId] || '#cbd5e1';
+            if (colorMatrix[year] && colorMatrix[year][catId]) {
+                return colorMatrix[year][catId];
+            }
             
-            // Adjust saturation/luminance based on year for comparison
-            if (year === 2569) return baseColor;
-            
-            // Convert Hex to HSL slightly lighter/darker
-            return adjustHexColor(baseColor, year === 2568 ? -15 : -35);
+            // Fallback generation logic for dynamic future years (e.g., 2570+)
+            const baseColors = {
+                1: '#e6194b', 2: '#3cb44b', 3: '#ffe119', 4: '#4363d8',
+                5: '#f58231', 6: '#911eb4', 7: '#42d4f4', 8: '#f032e6',
+                9: '#bfef45', 10: '#469990', 11: '#9a6324'
+            };
+            const base = baseColors[catId] || '#cbd5e1';
+            const shiftAmount = ((year - 2567) * 137.5) + (catId * 25);
+            return adjustColorHue(base, shiftAmount);
         }
 
-        function adjustHexColor(hex, percent) {
-            let R = parseInt(hex.substring(1, 3), 16);
-            let G = parseInt(hex.substring(3, 5), 16);
-            let B = parseInt(hex.substring(5, 7), 16);
+        // Programmatic Hue adjusting helper for future years
+        function adjustColorHue(hex, degree) {
+            let r = parseInt(hex.substring(1, 3), 16) / 255;
+            let g = parseInt(hex.substring(3, 5), 16) / 255;
+            let b = parseInt(hex.substring(5, 7), 16) / 255;
 
-            R = parseInt(R * (100 + percent) / 100);
-            G = parseInt(G * (100 + percent) / 100);
-            B = parseInt(B * (100 + percent) / 100);
+            let max = Math.max(r, g, b), min = Math.min(r, g, b);
+            let h, s, l = (max + min) / 2;
 
-            R = (R < 255) ? R : 255;
-            G = (G < 255) ? G : 255;
-            B = (B < 255) ? B : 255;
+            if (max === min) {
+                h = s = 0;
+            } else {
+                let d = max - min;
+                s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                switch (max) {
+                    case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+                    case g: h = (b - r) / d + 2; break;
+                    case b: h = (r - g) / d + 4; break;
+                }
+                h /= 6;
+            }
 
-            R = (R > 0) ? R : 0;
-            G = (G > 0) ? G : 0;
-            B = (B > 0) ? B : 0;
+            h = (h * 360 + degree) % 360 / 360;
 
-            const rHex = R.toString(16).padStart(2, '0');
-            const gHex = G.toString(16).padStart(2, '0');
-            const bHex = B.toString(16).padStart(2, '0');
+            let q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+            let p = 2 * l - q;
 
-            return `#${rHex}${gHex}${bHex}`;
+            const hue2rgb = (p, q, t) => {
+                if (t < 0) t += 1;
+                if (t > 1) t -= 1;
+                if (t < 1/6) return p + (q - p) * 6 * t;
+                if (t < 1/2) return q;
+                if (t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+                return p;
+            };
+
+            r = Math.round(hue2rgb(p, q, h + 1/3) * 255).toString(16).padStart(2, '0');
+            g = Math.round(hue2rgb(p, q, h) * 255).toString(16).padStart(2, '0');
+            b = Math.round(hue2rgb(p, q, h - 1/3) * 255).toString(16).padStart(2, '0');
+
+            return `#${r}${g}${b}`;
         }
 
         // Set display view mode (Dashboard vs List View)
@@ -655,6 +871,25 @@
                 listSection.classList.remove('hidden');
                 dashSection.classList.add('hidden');
                 chartSelect.classList.add('hidden');
+            }
+            updateDashboard();
+        }
+
+        // Toggle Month Columns inside detailed table
+        function toggleMonthColumns() {
+            showMonthlyDetails = !showMonthlyDetails;
+            const toggleBtn = document.getElementById('toggle-col-icon');
+            const toggleText = document.getElementById('toggle-col-text');
+            const monthHeaderCols = document.querySelectorAll('.month-header-col');
+
+            if (showMonthlyDetails) {
+                toggleBtn.className = "fa-solid fa-eye-slash";
+                toggleText.innerText = "ย่อมุมมอง (ซ่อนรายเดือน)";
+                monthHeaderCols.forEach(col => col.classList.remove('hidden'));
+            } else {
+                toggleBtn.className = "fa-solid fa-eye";
+                toggleText.innerText = "ขยายมุมมอง (แสดงรายเดือน)";
+                monthHeaderCols.forEach(col => col.classList.add('hidden'));
             }
             updateDashboard();
         }
@@ -754,6 +989,20 @@
                     return fields;
                 };
 
+                const headers = splitCSVLine(lines[0]);
+                let budgetColIdx = -1;
+                let yearColIdx = 14; 
+                
+                headers.forEach((h, idx) => {
+                    const cleanH = h.replace(/"/g, '').trim();
+                    if (cleanH.includes("งบประมาณ") || cleanH.includes("ขอตั้ง") || cleanH.includes("แผน")) {
+                        budgetColIdx = idx;
+                    }
+                    if (cleanH === "ปี" || cleanH.includes("ปีงบ")) {
+                        yearColIdx = idx;
+                    }
+                });
+
                 for (let i = 1; i < lines.length; i++) {
                     const line = lines[i].trim();
                     if (!line) continue;
@@ -765,9 +1014,8 @@
                     if (!rawName || rawName.includes("ประเภท") || rawName.includes("แผนงาน")) continue;
 
                     const id = mapRowNameToId(rawName);
-                    if (id === null) continue; // Skip unmapped rows
+                    if (id === null) continue; 
 
-                    // Parse 12 months (Oct to Sep)
                     const monthlyData = [];
                     for (let m = 2; m <= 13; m++) {
                         const valStr = rowFields[m] || '0';
@@ -775,12 +1023,20 @@
                         monthlyData.push(numVal);
                     }
 
-                    // Parse Year
-                    const yearStr = rowFields[14] ? rowFields[14].replace(/"/g, '').trim() : '';
+                    const yearStr = rowFields[yearColIdx] ? rowFields[yearColIdx].replace(/"/g, '').trim() : '';
                     const year = parseInt(yearStr);
 
                     if (year) {
                         parsedYears.add(year);
+                        
+                        if (budgetColIdx !== -1 && rowFields[budgetColIdx]) {
+                            const parsedBudgetVal = parseFloat(rowFields[budgetColIdx].replace(/,/g, '')) || 0;
+                            if (parsedBudgetVal > 0) {
+                                if (!activeBudgets[year]) activeBudgets[year] = {};
+                                activeBudgets[year][id] = parsedBudgetVal;
+                            }
+                        }
+
                         parsedRows.push({
                             id: id,
                             name: rawName,
@@ -799,9 +1055,10 @@
                     }
                 }
                 
+                localStorage.setItem('damrong_coop_budgets', JSON.stringify(activeBudgets));
                 rebuildYearsAndAggregate();
             } catch (err) {
-                console.error("Error processing dynamic data", err);
+                console.error("Error processing data", err);
                 currentDatabase = JSON.parse(JSON.stringify(fallbackDatabase));
                 rebuildYearsAndAggregate();
             }
@@ -813,21 +1070,28 @@
             currentDatabase.forEach(item => yrs.add(item.year));
             activeYears = Array.from(yrs);
 
-            // Compute aggregates for each discovered year
+            activeYears.forEach(yr => {
+                if (!activeBudgets[yr]) {
+                    activeBudgets[yr] = {
+                        1: 115000000, 2: 5000000, 3: 300000, 4: 120300000,
+                        5: 29000000, 6: 7200000, 7: 2400000, 8: 1600000, 9: 4000000,
+                        10: 44200000, 11: 76100000
+                    };
+                }
+            });
+
             activeYears.forEach(yr => {
                 const getRowData = (id) => {
                     const found = currentDatabase.find(item => item.id === id && item.year === yr);
                     return found ? found.data : Array(12).fill(0);
                 };
 
-                // 1. Calculate รวมรายได้ (ID 4) = ID 1 + ID 2 + ID 3
                 const d1 = getRowData(1);
                 const d2 = getRowData(2);
                 const d3 = getRowData(3);
                 const totalRev = d1.map((v, i) => v + d2[i] + d3[i]);
                 upsertCalculatedRow(4, "รวมรายได้", yr, totalRev);
 
-                // 2. Calculate รวมค่าใช้จ่ายทั้งสิ้น (ID 10) = ID 5 + ID 6 + ID 7 + ID 8 + ID 9
                 const d5 = getRowData(5);
                 const d6 = getRowData(6);
                 const d7 = getRowData(7);
@@ -836,11 +1100,18 @@
                 const totalExp = d5.map((v, i) => v + d6[i] + d7[i] + d8[i] + d9[i]);
                 upsertCalculatedRow(10, "รวมค่าใช้จ่ายทั้งสิ้น", yr, totalExp);
 
-                // 3. Calculate กำไร (ขาดทุน) สุทธิ (ID 11) = ID 4 - ID 10
                 const netProfit = totalRev.map((v, i) => v - totalExp[i]);
                 upsertCalculatedRow(11, "กำไร (ขาดทุน) สุทธิ", yr, netProfit);
+
+                const yBudgets = activeBudgets[yr];
+                if (yBudgets) {
+                    yBudgets[4] = (yBudgets[1] || 0) + (yBudgets[2] || 0) + (yBudgets[3] || 0);
+                    yBudgets[10] = (yBudgets[5] || 0) + (yBudgets[6] || 0) + (yBudgets[7] || 0) + (yBudgets[8] || 0) + (yBudgets[9] || 0);
+                    yBudgets[11] = yBudgets[4] - yBudgets[10];
+                }
             });
 
+            localStorage.setItem('damrong_coop_budgets', JSON.stringify(activeBudgets));
             renderYearSelector();
             updateDashboard();
         }
@@ -860,6 +1131,15 @@
             document.querySelectorAll('.chk-month').forEach((chk, idx) => {
                 if (chk.checked) selectedMonthsIdx.push(idx);
             });
+
+            // Update sidebar category dots with the latest active year's specific color
+            const activeYearForColors = selectedYears.length > 0 ? Math.max(...selectedYears) : Math.max(...activeYears);
+            for (let id = 1; id <= 11; id++) {
+                const dot = document.getElementById(`cat-dot-${id}`);
+                if (dot) {
+                    dot.style.backgroundColor = getColorForSeries(id, activeYearForColors);
+                }
+            }
 
             // Update Scorecards
             calculateKPIs(selectedMonthsIdx);
@@ -889,19 +1169,18 @@
                     sumSelected += (item.data[idx] || 0);
                 });
 
-                if (item.id === 4) { // รวมรายได้
+                if (item.id === 4) { 
                     if (item.year === maxYear) revCurrSum = sumSelected;
                     if (item.year === prevYear) revPrevSum = sumSelected;
-                } else if (item.id === 10) { // รวมรายจ่าย
+                } else if (item.id === 10) { 
                     if (item.year === maxYear) expCurrSum = sumSelected;
                     if (item.year === prevYear) expPrevSum = sumSelected;
-                } else if (item.id === 11) { // กำไรสุทธิ
+                } else if (item.id === 11) { 
                     if (item.year === maxYear) profitCurrSum = sumSelected;
                     if (item.year === prevYear) profitPrevSum = sumSelected;
                 }
             });
 
-            // Set text metrics
             document.getElementById('stat-revenue-total').innerText = formatCurrency(revCurrSum);
             document.getElementById('stat-expense-total').innerText = formatCurrency(expCurrSum);
             
@@ -912,6 +1191,18 @@
             } else {
                 profitEl.className = "text-2xl font-bold text-emerald-600 mt-2";
             }
+
+            const revBudget = (activeBudgets[maxYear] && activeBudgets[maxYear][4]) ? activeBudgets[maxYear][4] : 1;
+            const expBudget = (activeBudgets[maxYear] && activeBudgets[maxYear][10]) ? activeBudgets[maxYear][10] : 1;
+            const profitBudget = (activeBudgets[maxYear] && activeBudgets[maxYear][11]) ? activeBudgets[maxYear][11] : 1;
+
+            const revAchievement = (revCurrSum / revBudget) * 100;
+            const expAchievement = (expCurrSum / expBudget) * 100;
+            const profitAchievement = (profitCurrSum / profitBudget) * 100;
+
+            document.getElementById('stat-revenue-achievement').innerText = `สำเร็จ ${revAchievement.toFixed(1)}%`;
+            document.getElementById('stat-expense-achievement').innerText = `ใช้งาน ${expAchievement.toFixed(1)}%`;
+            document.getElementById('stat-profit-achievement').innerText = `สำเร็จ ${profitAchievement.toFixed(1)}%`;
 
             const calcYoY = (curr, prev) => {
                 if (prev === 0) return '0%';
@@ -924,7 +1215,6 @@
                 const el = document.getElementById(elementId);
                 const isPositive = pctText.startsWith('+');
                 
-                // Color configuration
                 let successClass = "text-emerald-600 bg-emerald-50/70";
                 let dangerClass = "text-rose-500 bg-rose-50/70";
 
@@ -934,19 +1224,18 @@
                 }
 
                 if (isPositive) {
-                    el.className = `text-xs font-bold mt-1.5 flex items-center gap-1 px-2 py-0.5 rounded-md w-fit ${successClass}`;
+                    el.className = `text-[11px] font-bold flex items-center gap-1 px-1.5 py-0.5 rounded-md w-fit ${successClass}`;
                     el.innerHTML = `<i class="fa-solid fa-circle-arrow-up"></i> ${pctText} YoY`;
                 } else {
-                    el.className = `text-xs font-bold mt-1.5 flex items-center gap-1 px-2 py-0.5 rounded-md w-fit ${dangerClass}`;
+                    el.className = `text-[11px] font-bold flex items-center gap-1 px-1.5 py-0.5 rounded-md w-fit ${dangerClass}`;
                     el.innerHTML = `<i class="fa-solid fa-circle-arrow-down"></i> ${pctText} YoY`;
                 }
             };
 
             applyYoYBadge('stat-revenue-yoy', calcYoY(revCurrSum, revPrevSum));
-            applyYoYBadge('stat-expense-yoy', calcYoY(expCurrSum, expPrevSum), true); // higher expense is bad (inverse color)
+            applyYoYBadge('stat-expense-yoy', calcYoY(expCurrSum, expPrevSum), true); 
             applyYoYBadge('stat-profit-yoy', calcYoY(profitCurrSum, profitPrevSum));
 
-            // Net Margin
             const margin = revCurrSum > 0 ? (profitCurrSum / revCurrSum) * 100 : 0;
             document.getElementById('stat-profit-margin').innerText = `${margin.toFixed(2)}%`;
             
@@ -966,30 +1255,64 @@
             const labels = monthsIdx.map(idx => monthsThai[idx]);
             const datasets = [];
 
-            currentDatabase.forEach(item => {
-                // Skip unselected years
-                if (!selectedYears.includes(item.year)) return;
+            if (chartType === 'actual-budget') {
+                const yearsToRender = selectedYears.slice(-2); 
+                
+                yearsToRender.forEach(yr => {
+                    currentDatabase.forEach(item => {
+                        if (item.year !== yr) return;
+                        
+                        const chk = document.getElementById(`chk-cat-${item.id}`);
+                        if (!chk || !chk.checked) return;
 
-                // Check if category is enabled in side panel
-                const chk = document.getElementById(`chk-cat-${item.id}`);
-                if (!chk || !chk.checked) return;
+                        const color = getColorForSeries(item.id, item.year);
+                        const actualSum = monthsIdx.reduce((acc, mIdx) => acc + (item.data[mIdx] || 0), 0);
+                        const budgetVal = (activeBudgets[yr] && activeBudgets[yr][item.id]) ? activeBudgets[yr][item.id] : 0;
 
-                const color = getColorForSeries(item.id, item.year);
-                const filteredData = monthsIdx.map(mIdx => item.data[mIdx] || 0);
+                        datasets.push({
+                            label: `${item.name} (${yr}) - ยอดจริง`,
+                            data: monthsIdx.map(() => actualSum / monthsIdx.length), 
+                            borderColor: color,
+                            backgroundColor: color,
+                            borderWidth: 2,
+                            type: 'bar'
+                        });
 
-                datasets.push({
-                    label: `${item.name} (ปี ${item.year})`,
-                    data: filteredData,
-                    borderColor: color,
-                    backgroundColor: chartType === 'line' ? color + '15' : color,
-                    borderWidth: 2,
-                    tension: 0.35,
-                    fill: chartType === 'line' ? 'origin' : false
+                        datasets.push({
+                            label: `${item.name} (${yr}) - งบขอตั้ง`,
+                            data: monthsIdx.map(() => budgetVal / monthsIdx.length),
+                            borderColor: adjustColorHue(color, 45),
+                            backgroundColor: adjustColorHue(color, 45) + '40',
+                            borderWidth: 1.5,
+                            borderDash: [5, 5],
+                            type: 'line'
+                        });
+                    });
                 });
-            });
+            } else {
+                currentDatabase.forEach(item => {
+                    if (!selectedYears.includes(item.year)) return;
+
+                    const chk = document.getElementById(`chk-cat-${item.id}`);
+                    if (!chk || !chk.checked) return;
+
+                    const color = getColorForSeries(item.id, item.year);
+                    const filteredData = monthsIdx.map(mIdx => item.data[mIdx] || 0);
+
+                    datasets.push({
+                        label: `${item.name} (ปี ${item.year})`,
+                        data: filteredData,
+                        borderColor: color,
+                        backgroundColor: chartType === 'line' ? color + '15' : color,
+                        borderWidth: 2.5,
+                        tension: 0.3,
+                        fill: chartType === 'line' ? 'origin' : false
+                    });
+                });
+            }
 
             const isStacked = chartType === 'bar-stacked';
-            const finalType = chartType === 'bar-stacked' ? 'bar' : chartType;
+            const finalType = chartType === 'bar-stacked' || chartType === 'actual-budget' ? 'bar' : chartType;
 
             myChart = new Chart(ctx, {
                 type: finalType,
@@ -1047,14 +1370,13 @@
             });
         }
 
-        // Render traditional detail analytical table rows
+        // Render detailed analytical table rows
         function renderTableRows(monthsIdx) {
             const tbody = document.getElementById('table-data-rows');
             tbody.innerHTML = '';
 
             let renderedAny = false;
 
-            // Sort so that items 1 to 11 appear in perfect order
             const sortedData = [...currentDatabase].sort((a, b) => {
                 if (a.year !== b.year) return a.year - b.year;
                 return a.id - b.id;
@@ -1063,7 +1385,6 @@
             sortedData.forEach(item => {
                 if (!selectedYears.includes(item.year)) return;
                 
-                // Only render checked categories
                 const chk = document.getElementById(`chk-cat-${item.id}`);
                 if (!chk || !chk.checked) return;
 
@@ -1074,17 +1395,21 @@
                     rowSum += (item.data[mIdx] || 0);
                 });
 
+                const yrBudgets = activeBudgets[item.year] || {};
+                const budgetVal = yrBudgets[item.id] || 0;
+                const achievementPct = budgetVal > 0 ? (rowSum / budgetVal) * 100 : 0;
+
                 let monthsHTML = '';
                 item.data.forEach((val, idx) => {
                     const isSelected = monthsIdx.includes(idx);
                     const formatted = val === 0 ? '-' : val.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
                     const cellBg = isSelected ? 'bg-indigo-50/10 font-semibold' : 'text-slate-400';
                     const textColor = val < 0 ? 'text-rose-500' : 'text-slate-700';
+                    const hiddenClass = showMonthlyDetails ? '' : 'hidden';
 
-                    monthsHTML += `<td class="p-3 text-right border-l border-slate-50 ${cellBg} ${textColor}">${formatted}</td>`;
+                    monthsHTML += `<td class="p-3 text-right border-l border-slate-50 month-col-cell ${cellBg} ${textColor} ${hiddenClass}">${formatted}</td>`;
                 });
 
-                // Style rows depending on type (aggregates are highlighted)
                 let rowBg = "hover:bg-slate-50/70";
                 let textWeight = "font-medium";
                 let badgeColor = 'bg-slate-100 text-slate-700 border border-slate-200';
@@ -1107,15 +1432,35 @@
                     badgeColor = "bg-amber-50 text-amber-700 border border-amber-200";
                 }
 
+                let progressBadgeClass = "bg-slate-100 text-slate-700";
+                if (achievementPct > 85) progressBadgeClass = "bg-emerald-100 text-emerald-800";
+                else if (achievementPct >= 50) progressBadgeClass = "bg-amber-100 text-amber-800";
+                else if (achievementPct > 0) progressBadgeClass = "bg-rose-100 text-rose-800";
+
+                const rowSeriesColor = getColorForSeries(item.id, item.year);
+
                 const rowHTML = `
                     <tr class="${rowBg} ${textWeight} transition">
                         <td class="p-4 flex items-center gap-2">
-                            <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${badgeColor}">มิติ-${item.id}</span>
+                            <!-- High Contrast Row Indicator Dot -->
+                            <span class="w-3 h-3 rounded-full flex-shrink-0 shadow-sm border border-white" style="background-color: ${rowSeriesColor}"></span>
+                            <span class="px-1.5 py-0.5 rounded text-[9px] font-bold ${badgeColor}">มิติ-${item.id}</span>
                             <span class="text-slate-800 text-xs">${item.name}</span>
                         </td>
                         <td class="p-4 text-center font-bold text-slate-500">${item.year}</td>
+                        <td class="p-4 text-right font-extrabold text-indigo-900 bg-indigo-50/20">${budgetVal === 0 ? '-' : budgetVal.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
                         ${monthsHTML}
-                        <td class="p-4 text-right font-extrabold text-indigo-700 bg-indigo-50/30">${rowSum.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                        <td class="p-4 text-right font-extrabold text-slate-850 bg-slate-50/50">${rowSum.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                        <td class="p-4 text-right bg-indigo-50/25">
+                            <div class="flex flex-col items-end gap-1">
+                                <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold ${progressBadgeClass}">
+                                    ${achievementPct.toFixed(1)}%
+                                </span>
+                                <div class="w-12 h-1 bg-slate-100 rounded-full overflow-hidden">
+                                    <div class="h-full rounded-full" style="width: ${Math.min(achievementPct, 100)}%; background-color: ${rowSeriesColor}"></div>
+                                </div>
+                            </div>
+                        </td>
                     </tr>
                 `;
                 tbody.insertAdjacentHTML('beforeend', rowHTML);
@@ -1124,7 +1469,7 @@
             if (!renderedAny) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="15" class="p-10 text-center text-slate-400">
+                        <td colspan="16" class="p-10 text-center text-slate-400">
                             <i class="fa-solid fa-folder-open text-3xl mb-2 text-slate-300 block"></i>
                             <span class="text-xs font-semibold">ไม่มีมิติการเงินใดเปิดใช้งาน กรุณาเลือกมิติที่ต้องการแสดงด้านซ้าย</span>
                         </td>
@@ -1141,7 +1486,7 @@
             let count = 0;
 
             const sortedData = [...currentDatabase].sort((a, b) => {
-                if (a.year !== b.year) return b.year - a.year; // show newest year first
+                if (a.year !== b.year) return b.year - a.year; 
                 return a.id - b.id;
             });
 
@@ -1158,6 +1503,8 @@
                     itemSum += (item.data[mIdx] || 0);
                 });
 
+                const themeColor = getColorForSeries(item.id, item.year);
+
                 // Sparkline generation
                 let maxVal = Math.max(...item.data, 1);
                 let sparkHtml = '';
@@ -1166,19 +1513,19 @@
                     const heightPct = Math.max(0, Math.min((val / maxVal) * 100, 100));
                     const isSelected = monthsIdx.includes(idx);
                     
-                    let barColor = isSelected ? 'bg-indigo-500' : 'bg-slate-200';
-                    if (item.id === 11) barColor = isSelected ? 'bg-emerald-500' : 'bg-slate-200';
-                    else if (item.id >= 5 && item.id <= 10) barColor = isSelected ? 'bg-rose-500' : 'bg-slate-200';
+                    const barColorStyle = isSelected ? themeColor : '#e2e8f0';
 
                     sparkHtml += `
                         <div class="flex flex-col items-center flex-1 h-14 justify-end">
-                            <div class="w-full ${barColor} rounded-t-sm" style="height: ${heightPct}%" title="${monthLabel}: ${formatCurrency(val)}"></div>
+                            <div class="w-full rounded-t-sm transition-all duration-300" style="height: ${heightPct}%; background-color: ${barColorStyle}" title="${monthLabel}: ${formatCurrency(val)}"></div>
                             <span class="text-[9px] text-slate-400 mt-1 font-bold">${monthLabel}</span>
                         </div>
                     `;
                 });
 
-                // Style indicators
+                const budgetVal = (activeBudgets[item.year] && activeBudgets[item.year][item.id]) ? activeBudgets[item.year][item.id] : 0;
+                const achievementPct = budgetVal > 0 ? (itemSum / budgetVal) * 100 : 0;
+
                 let cardBorder = "border-slate-100";
                 let badgeClass = "bg-slate-100 text-slate-700";
                 
@@ -1189,16 +1536,29 @@
                 const cardHtml = `
                     <div class="bg-white p-5 rounded-3xl border ${cardBorder} shadow-premium hover:shadow-lg transition flex flex-col md:flex-row gap-5">
                         
-                        <!-- Left stats info -->
+                        <!-- Left stats info with requested budget progress bar -->
                         <div class="flex-grow flex flex-col justify-between md:w-2/5">
                             <div>
                                 <div class="flex items-center gap-2 mb-2">
+                                    <!-- High Contrast Color Identifier dot -->
+                                    <span class="w-3 h-3 rounded-full flex-shrink-0 shadow-sm" style="background-color: ${themeColor}"></span>
                                     <span class="text-xs px-2.5 py-1 rounded-lg font-bold ${badgeClass}">มิติ-${item.id}</span>
                                     <h4 class="font-bold text-slate-800 text-sm">${item.name}</h4>
                                 </div>
                                 <div class="flex items-baseline gap-2 mt-2">
                                     <span class="text-xl font-extrabold text-slate-900">${formatCurrency(itemSum)}</span>
                                     <span class="text-xs text-slate-400 font-bold">ปีงบประมาณ ${item.year}</span>
+                                </div>
+                            </div>
+
+                            <!-- Budget vs Actual Horizontal representation -->
+                            <div class="mt-4 pt-4 border-t border-slate-100">
+                                <div class="flex items-center justify-between text-[11px] font-bold text-slate-500 mb-1.5">
+                                    <span>งบประมาณที่ขอตั้ง: ${formatCurrency(budgetVal)}</span>
+                                    <span style="color: ${themeColor}" class="font-extrabold">สำเร็จ ${achievementPct.toFixed(1)}%</span>
+                                </div>
+                                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                                    <div class="h-full rounded-full" style="width: ${Math.min(achievementPct, 100)}%; background-color: ${themeColor}"></div>
                                 </div>
                             </div>
                         </div>
@@ -1226,6 +1586,84 @@
             }
         }
 
+        // Open the budget editing modal
+        function openBudgetModal() {
+            const modal = document.getElementById('budget-modal');
+            const selectYear = document.getElementById('modal-select-year');
+            
+            selectYear.innerHTML = '';
+            activeYears.forEach(yr => {
+                const opt = document.createElement('option');
+                opt.value = yr;
+                opt.innerText = `ปีงบประมาณ ${yr}`;
+                selectYear.appendChild(opt);
+            });
+
+            const newestYear = activeYears[activeYears.length - 1];
+            selectYear.value = newestYear;
+
+            loadBudgetValuesForSelectedYear();
+            modal.classList.remove('hidden');
+        }
+
+        function closeBudgetModal() {
+            document.getElementById('budget-modal').classList.add('hidden');
+        }
+
+        // Fill modal input form values with selected year's data
+        function loadBudgetValuesForSelectedYear() {
+            const yr = parseInt(document.getElementById('modal-select-year').value);
+            const yrBudgets = activeBudgets[yr] || {};
+
+            const editableIds = [1, 2, 3, 5, 6, 7, 8, 9];
+            editableIds.forEach(id => {
+                const val = yrBudgets[id] || 0;
+                document.getElementById(`input-budget-${id}`).value = val;
+            });
+
+            calculateModalTotals();
+        }
+
+        // Compute aggregate totals in modal on user inputs
+        function calculateModalTotals() {
+            const getVal = (id) => parseFloat(document.getElementById(`input-budget-${id}`).value) || 0;
+
+            const revTotal = getVal(1) + getVal(2) + getVal(3);
+            const expTotal = getVal(5) + getVal(6) + getVal(7) + getVal(8) + getVal(9);
+            const netProfit = revTotal - expTotal;
+
+            document.getElementById('label-budget-4').innerText = formatCurrency(revTotal);
+            document.getElementById('label-budget-10').innerText = formatCurrency(expTotal);
+            
+            const netEl = document.getElementById('label-budget-11');
+            netEl.innerText = formatCurrency(netProfit);
+            if (netProfit < 0) {
+                netEl.className = "text-sm font-extrabold text-rose-600";
+            } else {
+                netEl.className = "text-sm font-extrabold text-emerald-950";
+            }
+        }
+
+        // Save customized budget figures to LocalStorage & Refresh application UI
+        function saveBudgetsFromModal() {
+            const yr = parseInt(document.getElementById('modal-select-year').value);
+            if (!activeBudgets[yr]) activeBudgets[yr] = {};
+
+            const getVal = (id) => parseFloat(document.getElementById(`input-budget-${id}`).value) || 0;
+
+            activeBudgets[yr][1] = getVal(1);
+            activeBudgets[yr][2] = getVal(2);
+            activeBudgets[yr][3] = getVal(3);
+            activeBudgets[yr][5] = getVal(5);
+            activeBudgets[yr][6] = getVal(6);
+            activeBudgets[yr][7] = getVal(7);
+            activeBudgets[yr][8] = getVal(8);
+            activeBudgets[yr][9] = getVal(9);
+
+            closeBudgetModal();
+            rebuildYearsAndAggregate();
+        }
+
         // Helper currency formatter (Thai Baht)
         function formatCurrency(num) {
             return new Intl.NumberFormat('th-TH', { style: 'currency', currency: 'THB', minimumFractionDigits: 2 }).format(num);
@@ -1233,8 +1671,8 @@
 
         // Export active datasets to CSV
         function exportToExcel() {
-            let csvContent = "\ufeff"; // BOM for Thai Excel
-            csvContent += "รหัสมิติ,ประเภทมิติการเงิน,ปีงบประมาณ,ต.ค.,พ.ย.,ธ.ค.,ม.ค.,ก.พ.,มี.ค.,เม.ย.,พ.ค.,มิ.ย.,ก.ค.,ส.ค.,ก.ย.,ยอดรวมสะสม\n";
+            let csvContent = "\ufeff"; 
+            csvContent += "รหัสมิติ,ประเภทมิติการเงิน,ปีงบประมาณ,งบประมาณขอตั้ง,ต.ค.,พ.ย.,ธ.ค.,ม.ค.,ก.พ.,มี.ค.,เม.ย.,พ.ค.,มิ.ย.,ก.ค.,ส.ค.,ก.ย.,ยอดรวมสะสม,ร้อยละความสำเร็จ\n";
 
             const selectedMonthsIdx = [];
             document.querySelectorAll('.chk-month').forEach((chk, idx) => {
@@ -1252,11 +1690,15 @@
                     rowSum += (item.data[mIdx] || 0);
                 });
 
-                let rowArr = [item.id, `"${item.name}"`, item.year];
+                const budgetVal = (activeBudgets[item.year] && activeBudgets[item.year][item.id]) ? activeBudgets[item.year][item.id] : 0;
+                const pct = budgetVal > 0 ? (rowSum / budgetVal) * 100 : 0;
+
+                let rowArr = [item.id, `"${item.name}"`, item.year, budgetVal];
                 item.data.forEach(val => {
                     rowArr.push(val);
                 });
                 rowArr.push(rowSum);
+                rowArr.push(`${pct.toFixed(1)}%`);
 
                 csvContent += rowArr.join(",") + "\n";
             });
@@ -1265,7 +1707,7 @@
             const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
             link.setAttribute("href", url);
-            link.setAttribute("download", `รายงานทางการเงิน_11มิติ_คุณดำรงค์.csv`);
+            link.setAttribute("download", `รายงานวิเคราะห์งบประมาณ_11มิติ_คุณดำรงค์.csv`);
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
