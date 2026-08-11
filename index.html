@@ -1106,6 +1106,8 @@
                         const numVal = parseFloat(valStr.replace(/,/g, '')) || 0;
                         monthlyData.push(numVal);
                     }
+                    
+                    const totalActuals = monthlyData.reduce((a, b) => a + Math.abs(b), 0);
 
                     const yearStr = rowFields[yearColIdx] ? rowFields[yearColIdx].replace(/"/g, '').trim() : '';
                     const year = parseInt(yearStr);
@@ -1113,20 +1115,23 @@
                     if (year) {
                         parsedYears.add(year);
                         
+                        let parsedBudgetVal = 0;
                         if (budgetColIdx !== -1 && rowFields[budgetColIdx]) {
-                            const parsedBudgetVal = parseFloat(rowFields[budgetColIdx].replace(/,/g, '')) || 0;
+                            parsedBudgetVal = parseFloat(rowFields[budgetColIdx].replace(/,/g, '')) || 0;
                             if (parsedBudgetVal > 0) {
                                 if (!activeBudgets[year]) activeBudgets[year] = {};
                                 activeBudgets[year][id] = parsedBudgetVal;
                             }
                         }
 
-                        parsedRows.push({
-                            id: id,
-                            name: rawName,
-                            year: year,
-                            data: monthlyData
-                        });
+                        if (totalActuals !== 0 || parsedBudgetVal !== 0) {
+                            parsedRows.push({
+                                id: id,
+                                name: rawName,
+                                year: year,
+                                data: monthlyData
+                            });
+                        }
                     }
                 }
 
@@ -1197,7 +1202,19 @@
         }
 
         function upsertCalculatedRow(id, name, year, data) {
+            const sum = data.reduce((a,b) => a + Math.abs(b), 0);
+            const yrBudgets = activeBudgets[year] || {};
+            const budgetVal = yrBudgets[id] || 0;
+            
             const index = currentDatabase.findIndex(item => item.id === id && item.year === year);
+            
+            if (sum === 0 && budgetVal === 0) {
+                if (index > -1) {
+                    currentDatabase.splice(index, 1);
+                }
+                return;
+            }
+
             if (index > -1) {
                 currentDatabase[index].data = data;
             } else {
