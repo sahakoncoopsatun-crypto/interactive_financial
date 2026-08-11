@@ -1556,7 +1556,10 @@
                             ticks: {
                                 font: { family: 'Prompt', size: 10 },
                                 callback: function(value) {
-                                    return (value / 1000000).toFixed(1) + 'M ฿';
+                                    if (value === 0) return '0 ฿';
+                                    if (Math.abs(value) >= 1000000) return (value / 1000000).toFixed(1) + 'M ฿';
+                                    if (Math.abs(value) >= 1000) return (value / 1000).toFixed(1) + 'k ฿';
+                                    return value.toLocaleString() + ' ฿';
                                 }
                             }
                         },
@@ -1571,7 +1574,10 @@
                             ticks: {
                                 font: { family: 'Prompt', size: 10 },
                                 callback: function(value) {
-                                    return (value / 1000).toFixed(0) + 'k ฿';
+                                    if (value === 0) return '0 ฿';
+                                    if (Math.abs(value) >= 1000000) return (value / 1000000).toFixed(1) + 'M ฿';
+                                    if (Math.abs(value) >= 1000) return (value / 1000).toFixed(1) + 'k ฿';
+                                    return value.toLocaleString() + ' ฿';
                                 }
                             }
                         }
