@@ -750,25 +750,6 @@
             { id: 9, name: "การดำเนินงาน", year: 2569, data: [290000.00, 280000.00, 300000.00, 285000.00, 295000.00, 310000.00, 280000.00, 330000.00, 300000.00, 0.00, 0.00, 0.00] }
         ];
 
-        // Default budgets values for each Category ID and Year
-        const fallbackBudgets = {
-            2567: {
-                1: 95000000, 2: 3000000, 3: 150000, 4: 98150000,
-                5: 25000000, 6: 6000000, 7: 1800000, 8: 1200000, 9: 3400000,
-                10: 37400000, 11: 60750000
-            },
-            2568: {
-                1: 105000000, 2: 4000000, 3: 200000, 4: 109200000,
-                5: 27000000, 6: 6500000, 7: 2000000, 8: 1400000, 9: 3600000,
-                10: 40500000, 11: 68700000
-            },
-            2569: {
-                1: 110000000, 2: 5000000, 3: 250000, 4: 115250000,
-                5: 28000000, 6: 7000000, 7: 2200000, 8: 1500000, 9: 3800000,
-                10: 42500000, 11: 72750000
-            }
-        };
-
         // Active Application State
         let currentDatabase = JSON.parse(JSON.stringify(fallbackDatabase));
         let activeYears = [2567, 2568, 2569]; 
@@ -820,17 +801,17 @@
             }
         };
 
-        // Initialize active budgets from LocalStorage or Fallback
+        // Initialize active budgets from LocalStorage
         let activeBudgets = {};
         try {
             const savedBudgets = localStorage.getItem('damrong_coop_budgets');
             if (savedBudgets) {
                 activeBudgets = JSON.parse(savedBudgets);
             } else {
-                activeBudgets = JSON.parse(JSON.stringify(fallbackBudgets));
+                activeBudgets = {};
             }
         } catch (e) {
-            activeBudgets = JSON.parse(JSON.stringify(fallbackBudgets));
+            activeBudgets = {};
         }
 
         const monthsThai = ['ต.ค.', 'พ.ย.', 'ธ.ค.', 'ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.'];
@@ -1210,11 +1191,7 @@
 
             activeYears.forEach(yr => {
                 if (!activeBudgets[yr]) {
-                    activeBudgets[yr] = {
-                        1: 115000000, 2: 5000000, 3: 300000, 4: 120300000,
-                        5: 29000000, 6: 7200000, 7: 2400000, 8: 1600000, 9: 4000000,
-                        10: 44200000, 11: 76100000
-                    };
+                    activeBudgets[yr] = {};
                 }
             });
 
