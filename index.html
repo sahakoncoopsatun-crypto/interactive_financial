@@ -1439,7 +1439,6 @@
                         const actualSum = monthsIdx.reduce((acc, mIdx) => acc + (item.data[mIdx] || 0), 0);
                         const budgetVal = (activeBudgets[yr] && activeBudgets[yr][item.id]) ? activeBudgets[yr][item.id] : 0;
 
-                        datasets.push({
                         const dataActuals = monthsIdx.map(() => actualSum / monthsIdx.length);
                         const maxActual = Math.max(...dataActuals);
                         
