@@ -1423,6 +1423,22 @@
 
             const labels = monthsIdx.map(idx => monthsThai[idx]);
             const datasets = [];
+            
+            const categoryMax = {};
+            currentDatabase.forEach(item => {
+                if (!selectedYears.includes(item.year)) return;
+                const chk = document.getElementById(`chk-cat-${item.id}`);
+                if (!chk || !chk.checked) return;
+                
+                const filteredData = monthsIdx.map(mIdx => item.data[mIdx] || 0);
+                const maxVal = Math.max(...filteredData);
+                const budgetVal = (activeBudgets[item.year] && activeBudgets[item.year][item.id]) ? activeBudgets[item.year][item.id] : 0;
+                
+                const overallMax = Math.max(maxVal, budgetVal);
+                if (!categoryMax[item.id] || overallMax > categoryMax[item.id]) {
+                    categoryMax[item.id] = overallMax;
+                }
+            });
 
             if (chartType === 'actual-budget') {
                 const yearsToRender = selectedYears.slice(-2); 
@@ -1439,7 +1455,6 @@
                         const budgetVal = (activeBudgets[yr] && activeBudgets[yr][item.id]) ? activeBudgets[yr][item.id] : 0;
 
                         const dataActuals = monthsIdx.map(() => actualSum / monthsIdx.length);
-                        const maxActual = Math.max(...dataActuals);
                         
                         datasets.push({
                             label: `${item.name} (${yr}) - ยอดจริง`,
@@ -1448,11 +1463,10 @@
                             backgroundColor: color,
                             borderWidth: 2,
                             type: 'bar',
-                            yAxisID: maxActual >= 1000000 ? 'y-millions' : 'y-thousands'
+                            yAxisID: categoryMax[item.id] >= 1000000 ? 'y-millions' : 'y-thousands'
                         });
 
                         const dataBudget = monthsIdx.map(() => budgetVal / monthsIdx.length);
-                        const maxBudget = Math.max(...dataBudget);
 
                         datasets.push({
                             label: `${item.name} (${yr}) - งบขอตั้ง`,
@@ -1462,7 +1476,7 @@
                             borderWidth: 1.5,
                             borderDash: [5, 5],
                             type: 'line',
-                            yAxisID: maxBudget >= 1000000 ? 'y-millions' : 'y-thousands'
+                            yAxisID: categoryMax[item.id] >= 1000000 ? 'y-millions' : 'y-thousands'
                         });
                     });
                 });
@@ -1475,7 +1489,6 @@
 
                     const color = getColorForSeries(item.id, item.year);
                     const filteredData = monthsIdx.map(mIdx => item.data[mIdx] || 0);
-                    const maxVal = Math.max(...filteredData);
 
                     datasets.push({
                         label: `${item.name} (ปี ${item.year})`,
@@ -1484,8 +1497,8 @@
                         backgroundColor: chartType === 'line' ? color + '15' : color,
                         borderWidth: 2.5,
                         tension: 0.3,
-                        fill: chartType === 'line' ? 'origin' : false,
-                        yAxisID: maxVal >= 1000000 ? 'y-millions' : 'y-thousands'
+                        fill: false,
+                        yAxisID: categoryMax[item.id] >= 1000000 ? 'y-millions' : 'y-thousands'
                     });
                 });
             }
