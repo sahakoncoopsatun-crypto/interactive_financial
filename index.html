@@ -1420,6 +1420,8 @@
             if (myChart) {
                 myChart.destroy();
             }
+            
+            const isStacked = chartType === 'bar-stacked';
 
             const labels = monthsIdx.map(idx => monthsThai[idx]);
             const datasets = [];
@@ -1526,8 +1528,6 @@
                     });
                 });
             }
-
-            const isStacked = chartType === 'bar-stacked';
             const finalType = chartType === 'bar-stacked' || chartType === 'actual-budget' ? 'bar' : chartType;
 
             myChart = new Chart(ctx, {
