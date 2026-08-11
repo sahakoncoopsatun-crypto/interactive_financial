@@ -1424,19 +1424,43 @@
             const labels = monthsIdx.map(idx => monthsThai[idx]);
             const datasets = [];
             
-            const categoryMax = {};
+            const dynamicScales = {
+                x: {
+                    stacked: isStacked,
+                    grid: { display: false },
+                    ticks: { font: { family: 'Prompt', size: 10 } }
+                }
+            };
+            
+            let axisCount = 0;
+            const addedAxes = new Set();
             currentDatabase.forEach(item => {
                 if (!selectedYears.includes(item.year)) return;
                 const chk = document.getElementById(`chk-cat-${item.id}`);
                 if (!chk || !chk.checked) return;
                 
-                const filteredData = monthsIdx.map(mIdx => item.data[mIdx] || 0);
-                const maxVal = Math.max(...filteredData);
-                const budgetVal = (activeBudgets[item.year] && activeBudgets[item.year][item.id]) ? activeBudgets[item.year][item.id] : 0;
-                
-                const overallMax = Math.max(maxVal, budgetVal);
-                if (!categoryMax[item.id] || overallMax > categoryMax[item.id]) {
-                    categoryMax[item.id] = overallMax;
+                if (!addedAxes.has(item.id)) {
+                    addedAxes.add(item.id);
+                    const isLeft = axisCount % 2 === 0;
+                    dynamicScales[`y-cat-${item.id}`] = {
+                        type: 'linear',
+                        display: true,
+                        position: isLeft ? 'left' : 'right',
+                        beginAtZero: false,
+                        stacked: isStacked,
+                        grid: { drawOnChartArea: axisCount === 0 }, 
+                        title: { display: true, text: item.name, font: { family: 'Prompt', size: 10, weight: 'bold' } },
+                        ticks: {
+                            font: { family: 'Prompt', size: 10 },
+                            callback: function(value) {
+                                if (value === 0) return '0 ฿';
+                                if (Math.abs(value) >= 1000000) return (value / 1000000).toFixed(1) + 'M ฿';
+                                if (Math.abs(value) >= 1000) return (value / 1000).toFixed(1) + 'k ฿';
+                                return value.toLocaleString() + ' ฿';
+                            }
+                        }
+                    };
+                    axisCount++;
                 }
             });
 
@@ -1463,7 +1487,7 @@
                             backgroundColor: color,
                             borderWidth: 2,
                             type: 'bar',
-                            yAxisID: categoryMax[item.id] >= 1000000 ? 'y-millions' : 'y-thousands'
+                            yAxisID: 'y-cat-' + item.id
                         });
 
                         const dataBudget = monthsIdx.map(() => budgetVal / monthsIdx.length);
@@ -1476,7 +1500,7 @@
                             borderWidth: 1.5,
                             borderDash: [5, 5],
                             type: 'line',
-                            yAxisID: categoryMax[item.id] >= 1000000 ? 'y-millions' : 'y-thousands'
+                            yAxisID: 'y-cat-' + item.id
                         });
                     });
                 });
@@ -1498,7 +1522,7 @@
                         borderWidth: 2.5,
                         tension: 0.3,
                         fill: false,
-                        yAxisID: categoryMax[item.id] >= 1000000 ? 'y-millions' : 'y-thousands'
+                        yAxisID: 'y-cat-' + item.id
                     });
                 });
             }
@@ -1539,49 +1563,7 @@
                             }
                         }
                     },
-                    scales: {
-                        x: {
-                            stacked: isStacked,
-                            grid: { display: false },
-                            ticks: { font: { family: 'Prompt', size: 10 } }
-                        },
-                        'y-millions': {
-                            type: 'linear',
-                            display: true,
-                            position: 'right',
-                            beginAtZero: false,
-                            stacked: isStacked,
-                            grid: { color: 'rgba(241, 245, 249, 0.8)' },
-                            title: { display: true, text: 'หลักล้าน (M)', font: { family: 'Prompt', size: 10, weight: 'bold' } },
-                            ticks: {
-                                font: { family: 'Prompt', size: 10 },
-                                callback: function(value) {
-                                    if (value === 0) return '0 ฿';
-                                    if (Math.abs(value) >= 1000000) return (value / 1000000).toFixed(1) + 'M ฿';
-                                    if (Math.abs(value) >= 1000) return (value / 1000).toFixed(1) + 'k ฿';
-                                    return value.toLocaleString() + ' ฿';
-                                }
-                            }
-                        },
-                        'y-thousands': {
-                            type: 'linear',
-                            display: true,
-                            position: 'left',
-                            beginAtZero: false,
-                            stacked: isStacked,
-                            grid: { drawOnChartArea: false }, 
-                            title: { display: true, text: 'หลักพัน (k)', font: { family: 'Prompt', size: 10, weight: 'bold' } },
-                            ticks: {
-                                font: { family: 'Prompt', size: 10 },
-                                callback: function(value) {
-                                    if (value === 0) return '0 ฿';
-                                    if (Math.abs(value) >= 1000000) return (value / 1000000).toFixed(1) + 'M ฿';
-                                    if (Math.abs(value) >= 1000) return (value / 1000).toFixed(1) + 'k ฿';
-                                    return value.toLocaleString() + ' ฿';
-                                }
-                            }
-                        }
-                    }
+                    scales: dynamicScales
                 }
             });
         }
