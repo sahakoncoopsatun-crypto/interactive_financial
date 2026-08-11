@@ -1118,11 +1118,10 @@
                         let parsedBudgetVal = 0;
                         if (budgetColIdx !== -1 && rowFields[budgetColIdx]) {
                             parsedBudgetVal = parseFloat(rowFields[budgetColIdx].replace(/,/g, '')) || 0;
-                            if (parsedBudgetVal > 0) {
-                                if (!activeBudgets[year]) activeBudgets[year] = {};
-                                activeBudgets[year][id] = parsedBudgetVal;
-                            }
                         }
+                        
+                        if (!activeBudgets[year]) activeBudgets[year] = {};
+                        activeBudgets[year][id] = parsedBudgetVal;
 
                         if (totalActuals !== 0 || parsedBudgetVal !== 0) {
                             parsedRows.push({
@@ -1537,6 +1536,7 @@
                             type: 'linear',
                             display: true,
                             position: 'right',
+                            beginAtZero: false,
                             stacked: isStacked,
                             grid: { color: 'rgba(241, 245, 249, 0.8)' },
                             title: { display: true, text: 'หลักล้าน (M)', font: { family: 'Prompt', size: 10, weight: 'bold' } },
@@ -1551,6 +1551,7 @@
                             type: 'linear',
                             display: true,
                             position: 'left',
+                            beginAtZero: false,
                             stacked: isStacked,
                             grid: { drawOnChartArea: false }, 
                             title: { display: true, text: 'หลักพัน (k)', font: { family: 'Prompt', size: 10, weight: 'bold' } },
