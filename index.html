@@ -718,43 +718,43 @@
         // HIGH CONTRAST UNIQUE COLORS (33 Unique Colors, No overlap, very distinct)
         const colorMatrix = {
             2567: {
-                1: '#1f77b4',  // Blue-gray
-                2: '#2ca02c',  // Forest Green
-                3: '#d62728',  // Crimson Red
-                4: '#9467bd',  // Deep Violet
-                5: '#8c564b',  // Cocoa Brown
-                6: '#e377c2',  // Orchid Pink
-                7: '#7f7f7f',  // Slate Gray
-                8: '#bcbd22',  // Moss Olive
-                9: '#17becf',  // Light Teal
-                10: '#aec7e8', // Pastel Sky
-                11: '#ffbb78'  // Peach Cream
+                1: '#E6194B', // Red
+                2: '#3CB44B', // Green
+                3: '#FFE119', // Yellow
+                4: '#4363D8', // Blue
+                5: '#F58231', // Orange
+                6: '#911EB4', // Purple
+                7: '#46F0F0', // Cyan
+                8: '#F032E6', // Magenta
+                9: '#BCF60C', // Lime
+                10: '#FABEBE',// Pink
+                11: '#008080' // Teal
             },
             2568: {
-                1: '#ff7f0e',  // Safety Orange
-                2: '#33a02c',  // Emerald Green
-                3: '#e31a1c',  // Blood Red
-                4: '#7209b7',  // Indigo Royal
-                5: '#ff007f',  // Hot Neon Pink
-                6: '#ffd700',  // Golden Sun
-                7: '#00ced1',  // Turquoise Blue
-                8: '#8b008b',  // Dark Magenta
-                9: '#4e5d6c',  // Metallic Slate
-                10: '#90ee90', // Light Mint
-                11: '#ff6347'  // Tomato Orange
+                1: '#9A1432', // Dark Red
+                2: '#287832', // Dark Green
+                3: '#A99611', // Dark Yellow
+                4: '#2D4290', // Dark Blue
+                5: '#A35621', // Dark Orange
+                6: '#611478', // Dark Purple
+                7: '#2FA0A0', // Dark Cyan
+                8: '#A02199', // Dark Magenta
+                9: '#7DA408', // Dark Lime
+                10: '#A67F7F',// Dark Pink
+                11: '#005555' // Dark Teal
             },
             2569: {
-                1: '#00f5d4',  // Cyan Green Neon
-                2: '#7b2cbf',  // Deep Cyber Violet
-                3: '#ff0054',  // Vivid Ruby Red
-                4: '#3f37c9',  // Ultramarine Blue
-                5: '#ffb703',  // Amber Gold
-                6: '#fb5607',  // Bright Coral Orange
-                7: '#3a86c8',  // Azure Blue
-                8: '#008080',  // Teal Blue
-                9: '#556b2f',  // Olive Drab
-                10: '#db7093', // Pale Violet Red
-                11: '#00e676'  // Lime Green Neon
+                1: '#F38C9D', // Light Red
+                2: '#9DE0A6', // Light Green
+                3: '#FFF08D', // Light Yellow
+                4: '#A2B2EE', // Light Blue
+                5: '#FAC199', // Light Orange
+                6: '#C98FF1', // Light Purple
+                7: '#A4F7F7', // Light Cyan
+                8: '#F899F3', // Light Magenta
+                9: '#DEFB86', // Light Lime
+                10: '#FDE0E0',// Light Pink
+                11: '#80C0C0' // Light Teal
             }
         };
 
@@ -1440,22 +1440,31 @@
                         const budgetVal = (activeBudgets[yr] && activeBudgets[yr][item.id]) ? activeBudgets[yr][item.id] : 0;
 
                         datasets.push({
+                        const dataActuals = monthsIdx.map(() => actualSum / monthsIdx.length);
+                        const maxActual = Math.max(...dataActuals);
+                        
+                        datasets.push({
                             label: `${item.name} (${yr}) - ยอดจริง`,
-                            data: monthsIdx.map(() => actualSum / monthsIdx.length), 
+                            data: dataActuals, 
                             borderColor: color,
                             backgroundColor: color,
                             borderWidth: 2,
-                            type: 'bar'
+                            type: 'bar',
+                            yAxisID: maxActual >= 1000000 ? 'y-millions' : 'y-thousands'
                         });
+
+                        const dataBudget = monthsIdx.map(() => budgetVal / monthsIdx.length);
+                        const maxBudget = Math.max(...dataBudget);
 
                         datasets.push({
                             label: `${item.name} (${yr}) - งบขอตั้ง`,
-                            data: monthsIdx.map(() => budgetVal / monthsIdx.length),
+                            data: dataBudget,
                             borderColor: adjustColorHue(color, 45),
                             backgroundColor: adjustColorHue(color, 45) + '40',
                             borderWidth: 1.5,
                             borderDash: [5, 5],
-                            type: 'line'
+                            type: 'line',
+                            yAxisID: maxBudget >= 1000000 ? 'y-millions' : 'y-thousands'
                         });
                     });
                 });
@@ -1468,6 +1477,7 @@
 
                     const color = getColorForSeries(item.id, item.year);
                     const filteredData = monthsIdx.map(mIdx => item.data[mIdx] || 0);
+                    const maxVal = Math.max(...filteredData);
 
                     datasets.push({
                         label: `${item.name} (ปี ${item.year})`,
@@ -1476,7 +1486,8 @@
                         backgroundColor: chartType === 'line' ? color + '15' : color,
                         borderWidth: 2.5,
                         tension: 0.3,
-                        fill: chartType === 'line' ? 'origin' : false
+                        fill: chartType === 'line' ? 'origin' : false,
+                        yAxisID: maxVal >= 1000000 ? 'y-millions' : 'y-thousands'
                     });
                 });
             }
@@ -1523,15 +1534,31 @@
                             grid: { display: false },
                             ticks: { font: { family: 'Prompt', size: 10 } }
                         },
-                        y: {
+                        'y-millions': {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
                             stacked: isStacked,
                             grid: { color: 'rgba(241, 245, 249, 0.8)' },
+                            title: { display: true, text: 'หลักล้าน (M)', font: { family: 'Prompt', size: 10, weight: 'bold' } },
                             ticks: {
                                 font: { family: 'Prompt', size: 10 },
                                 callback: function(value) {
-                                    if (value >= 1000000) return (value / 1000000).toFixed(1) + 'M ฿';
-                                    if (value >= 1000) return (value / 1000).toFixed(0) + 'k ฿';
-                                    return value;
+                                    return (value / 1000000).toFixed(1) + 'M ฿';
+                                }
+                            }
+                        },
+                        'y-thousands': {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            stacked: isStacked,
+                            grid: { drawOnChartArea: false }, 
+                            title: { display: true, text: 'หลักพัน (k)', font: { family: 'Prompt', size: 10, weight: 'bold' } },
+                            ticks: {
+                                font: { family: 'Prompt', size: 10 },
+                                callback: function(value) {
+                                    return (value / 1000).toFixed(0) + 'k ฿';
                                 }
                             }
                         }
